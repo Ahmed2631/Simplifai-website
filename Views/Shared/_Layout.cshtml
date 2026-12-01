@@ -1,0 +1,200 @@
+@{
+    var site = ViewData["SiteContent"] as SiteContent ?? new SiteContent();
+    var activeNav = ViewData["ActiveNav"]?.ToString() ?? "home";
+    var isCareers = ViewData["IsCareersPage"] is true;
+    var pageTitle = ViewData["Title"]?.ToString() ?? site.HomeTitle;
+    var metaDesc = ViewData["MetaDescription"]?.ToString() ?? site.HomeMetaDesc;
+    var currentPath = Context.Request.Path.Value ?? "/";
+}
+<!DOCTYPE html>
+<html lang="@site.Lang" dir="@site.Dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="@site.FaviconUrl" />
+    <title>@pageTitle</title>
+    <meta name="description" content="@metaDesc" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="sf-body">
+    <header id="sf-header" class="sf-site sf-header">
+        <div class="sf-container sf-header__inner">
+            <a href="/" class="sf-logo" aria-label="@site.CompanyName">
+                <img src="@site.LogoUrl" alt="@site.CompanyName" />
+            </a>
+
+            <nav class="sf-nav" aria-label="Main navigation">
+                @foreach (var item in site.NavLinks)
+                {
+                    var activeClass = activeNav == item.Key ? "sf-nav__link--active" : string.Empty;
+                    <a href="@item.Path" class="sf-nav__link @activeClass">@item.Label</a>
+                }
+            </nav>
+
+            <div class="sf-header__actions">
+                <a href="/language/set?lang=@site.SwitchLangTarget&returnUrl=@Uri.EscapeDataString(currentPath)"
+                   class="sf-lang-btn"
+                   aria-label="Switch language to @site.SwitchLangLabel">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span>@site.SwitchLangLabel</span>
+                </a>
+                <a href="@site.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--navy sf-btn--sm">
+                    <span>@site.TalkToUs</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="sf-mobile-controls">
+                <a href="/language/set?lang=@site.SwitchLangTarget&returnUrl=@Uri.EscapeDataString(currentPath)"
+                   class="sf-lang-btn"
+                   aria-label="Switch language to @site.SwitchLangLabel">
+                    @site.SwitchLangLabel
+                </a>
+                <button id="sf-menu-toggle" type="button" class="sf-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="sf-mobile-nav" class="sf-mobile-nav">
+            <div class="sf-mobile-nav__links">
+                @foreach (var item in site.NavLinks)
+                {
+                    var activeClass = activeNav == item.Key ? "sf-mobile-nav__link--active" : string.Empty;
+                    <a href="@item.Path" class="sf-mobile-nav__link @activeClass">@item.Label</a>
+                }
+            </div>
+            <a href="@site.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary sf-btn--full">
+                @site.TalkToUsWhatsApp
+            </a>
+        </div>
+    </header>
+
+    @if (isCareers)
+    {
+        <main class="sf-careers-host" dir="ltr">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <main class="sf-site" style="flex: 1;">
+            @RenderBody()
+        </main>
+    }
+
+    <footer class="sf-site sf-footer">
+        <div class="sf-container">
+            <div class="sf-footer__top">
+                <div>
+                    <div style="display:inline-flex;align-items:center;padding:8px 14px;border-radius:12px;background:#ffffff;margin-bottom:18px;">
+                        <img src="@site.LogoUrl" alt="@site.CompanyName" style="height:30px;width:auto;display:block;" />
+                    </div>
+                    <p style="font-size:14px;color:rgba(203,213,225,0.84);margin-bottom:14px;max-width:330px;">
+                        @site.FooterDescription
+                    </p>
+                    <p style="font-size:12.5px;font-weight:700;color:#38bdf8;margin-bottom:20px;">
+                        @site.Slogan
+                    </p>
+                    <div class="sf-footer__socials">
+                        @foreach (var s in site.Socials)
+                        {
+                            <a href="@s.Href" target="_blank" rel="noopener noreferrer" aria-label="@s.Label" title="@s.Label" class="sf-footer__social">
+                                @if (s.Key == "linkedin")
+                                {
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                    </svg>
+                                }
+                                else if (s.Key == "facebook")
+                                {
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M24 12.073C24 5.444 18.629.073 12 .073S0 5.444 0 12.073c0 5.989 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.428c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                    </svg>
+                                }
+                                else if (s.Key == "instagram")
+                                {
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M12 5.848a6.152 6.152 0 100 12.304 6.152 6.152 0 000-12.304zm0 10.152a4 4 0 110-8 4 4 0 010 8zm7.841-10.404a1.435 1.435 0 11-2.87 0 1.435 1.435 0 012.87 0zm4.075 1.457c-.091-1.922-.53-3.625-1.938-5.028C20.575.622 18.872.183 16.95.087 14.969-.025 9.031-.025 7.05.087 5.133.178 3.431.617 2.023 2.02.614 3.423.181 5.125.084 7.047c-.112 1.981-.112 7.919 0 9.9.091 1.922.53 3.625 1.938 5.028 1.408 1.403 3.106 1.842 5.028 1.938 1.981.112 7.919.112 9.9 0 1.922-.091 3.625-.53 5.028-1.938 1.403-1.403 1.842-3.105 1.938-5.028.112-1.981.112-7.914 0-9.894zm-2.56 12.02a4.08 4.08 0 01-2.28 2.28c-1.58.627-5.328.482-7.076.482-1.745 0-5.499.14-7.073-.481a4.08 4.08 0 01-2.28-2.281c-.627-1.58-.482-5.327-.482-7.073 0-1.745-.14-5.499.481-7.073a4.08 4.08 0 012.281-2.28C6.509 2.02 10.257 2.164 12 2.164c1.748 0 5.501-.14 7.076.482a4.08 4.08 0 012.28 2.28c.627 1.58.482 5.328.482 7.074 0 1.745.145 5.499-.482 7.073z" />
+                                    </svg>
+                                }
+                                else
+                                {
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                    </svg>
+                                }
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <div class="sf-footer__heading">@site.FooterNavHeading</div>
+                    <div class="sf-footer__links">
+                        @foreach (var item in site.NavLinks)
+                        {
+                            <a href="@item.Path" class="sf-footer__link">@item.Label</a>
+                        }
+                    </div>
+                </div>
+
+                <div>
+                    <div class="sf-footer__heading">@site.FooterContactHeading</div>
+                    <div class="sf-footer__links">
+                        <a href="mailto:@site.Email" class="sf-footer__link">
+                            <span dir="ltr">@site.Email</span>
+                        </a>
+                        <a href="@site.PhoneHref" class="sf-footer__link">
+                            <span dir="ltr">@site.PhoneDisplay</span>
+                        </a>
+                        <span style="font-size:14px;color:rgba(203,213,225,0.78);line-height:1.6;">
+                            @site.Address
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="sf-footer__heading">@site.FooterStayUpdated</div>
+                    <p style="font-size:14px;color:rgba(203,213,225,0.82);margin-bottom:16px;">
+                        @site.FooterNewsletterDesc
+                    </p>
+                    <div id="sf-newsletter-success" class="sf-hidden" style="padding:12px 14px;border-radius:12px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.3);color:#a7f3d0;font-size:14px;">
+                        @site.FooterSubscribeSuccess
+                    </div>
+                    <form id="sf-newsletter-form" style="display:flex;flex-direction:column;gap:10px;" novalidate>
+                        <input type="email" class="sf-footer__input" placeholder="@site.FooterEmailPlaceholder" aria-label="@site.FooterEmailPlaceholder" required />
+                        <span id="sf-newsletter-error" class="sf-hidden" style="font-size:12.5px;color:#fca5a5;">
+                            @site.FooterSubscribeError
+                        </span>
+                        <button type="submit" class="sf-btn sf-btn--primary sf-btn--sm sf-btn--full" data-loading="@site.FooterSubscribing">
+                            @site.FooterSubscribeBtn
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="sf-footer__bottom">
+                <span>@site.CopyrightText</span>
+                <span>@site.Tagline</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

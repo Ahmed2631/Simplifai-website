@@ -1,0 +1,506 @@
+<section class="sf-careers">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap');
+.sf-careers{--bg:#111a40;--card:#283058;--field:#0d1433;--line:rgba(255,255,255,.14);--muted:#b8c0e0;--accent:#8fb0ff;--err:#ff9a9a;--ok:#7be0a8;
+  background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;padding:56px 20px 72px;box-sizing:border-box}
+.sf-careers *{box-sizing:border-box}
+.sf-careers .sf-wrap{max-width:860px;margin:0 auto}
+.sf-careers h2,.sf-careers h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.15}
+.sf-careers .sf-hero{text-align:center;margin-bottom:36px}
+.sf-careers .sf-hero h2{font-size:clamp(32px,7vw,48px);font-weight:700}
+.sf-careers .sf-hero p{color:var(--muted);max-width:560px;margin:14px auto 0}
+.sf-careers .sf-jobs{display:grid;gap:16px}
+.sf-careers .sf-job{background:var(--card);border-radius:14px;padding:22px 20px}
+.sf-careers .sf-job h3{font-size:22px;font-weight:600}
+.sf-careers .sf-tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sf-careers .sf-tag{font-size:13px;color:var(--accent);border:1px solid rgba(143,176,255,.4);border-radius:999px;padding:3px 11px}
+.sf-careers .sf-job p{margin:0;color:var(--muted)}
+.sf-careers .sf-details{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sf-careers .sf-job.open .sf-details{display:block}
+.sf-careers .sf-details h4{margin:0 0 6px;font-size:15px}
+.sf-careers .sf-details ul{margin:0 0 14px;padding-inline-start:20px;color:var(--muted)}
+.sf-careers .sf-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sf-careers .sf-btn{font:600 15px Inter,sans-serif;color:#fff;background:transparent;border:1.5px solid #fff;border-radius:999px;padding:11px 24px;cursor:pointer;transition:.2s}
+.sf-careers .sf-btn:hover,.sf-careers .sf-btn:focus-visible{background:#fff;color:var(--bg)}
+.sf-careers .sf-btn.ghost{border-color:var(--line);color:var(--muted)}
+.sf-careers .sf-btn[disabled]{opacity:.55;cursor:wait}
+.sf-careers .sf-form-box{background:var(--card);border-radius:14px;padding:26px 20px;margin-top:0;scroll-margin-top:16px}
+.sf-careers .sf-form-box h3{font-size:26px;font-weight:700;margin-bottom:6px}
+.sf-careers .sf-form-box>div>p{color:var(--muted);margin:0 0 20px}
+.sf-careers .sf-stack{display:grid;gap:16px}
+.sf-careers .sf-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.sf-careers .sf-grid.two{grid-template-columns:1fr 1fr}.sf-careers .sf-job,.sf-careers .sf-form-box{padding:28px}}
+.sf-careers .sf-sec{font:600 14px Outfit,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:14px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.sf-careers .sf-sec.first{margin-top:0;padding-top:0;border-top:0}
+.sf-careers label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.sf-careers label .req{color:var(--accent)}
+.sf-careers input[type=text],.sf-careers input[type=email],.sf-careers input[type=tel],.sf-careers input[type=number],.sf-careers select,.sf-careers textarea{
+  width:100%;background:var(--field);color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:16px Inter,sans-serif}
+.sf-careers textarea{min-height:110px;resize:vertical}
+.sf-careers input:focus,.sf-careers select:focus,.sf-careers textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sf-careers .sf-hint{font-size:13px;color:var(--muted);margin-top:5px}
+.sf-careers .sf-salary{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.sf-careers .sf-salary select:last-child{grid-column:1 / -1}
+@media(min-width:640px){.sf-careers .sf-salary{grid-template-columns:1.4fr .8fr 1fr}.sf-careers .sf-salary select:last-child{grid-column:auto}}
+.sf-careers .sf-chks{display:flex;flex-wrap:wrap;gap:8px}
+.sf-careers label.sf-chk{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;background:var(--field)}
+.sf-careers .sf-chk input{width:auto;margin:0;accent-color:#8fb0ff}
+.sf-careers .sf-chk:has(input:checked){border-color:var(--accent);background:rgba(143,176,255,.14)}
+.sf-careers .sf-consent label.sf-chk{border-radius:10px;align-items:flex-start}
+.sf-careers .sf-file{display:block;border:1.5px dashed rgba(255,255,255,.3);border-radius:10px;padding:16px;text-align:center;cursor:pointer;color:var(--muted);font-size:14px}
+.sf-careers .sf-file:hover{border-color:#fff}
+.sf-careers .sf-file input{position:absolute;opacity:0;width:1px;height:1px}
+.sf-careers .sf-file b{color:#fff;display:block;word-break:break-all}
+.sf-careers .sf-err{color:var(--err);font-size:13px;margin-top:5px}
+.sf-careers .sf-err:empty{display:none}
+.sf-careers .sf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sf-careers .sf-status{margin-top:14px;font-size:14px}
+.sf-careers .sf-status.error{color:var(--err)}
+.sf-careers .sf-success{display:none;text-align:center;padding:12px 0}
+.sf-careers .sf-success h3{color:var(--ok);margin-bottom:8px}
+.sf-careers .sf-success p{color:var(--muted);margin:0 0 18px}
+.sf-careers .sf-demo{font-size:13px;color:#ffd27a;margin-bottom:14px}
+.sf-careers .sf-general{margin-top:26px;text-align:center;color:var(--muted)}
+.sf-careers .sf-general p{margin:0 0 12px}
+.sf-careers.sf-overlay{position:fixed;inset:0;z-index:2147483000;display:none;background:rgba(5,8,24,.82);padding:20px 12px;overflow-y:auto}
+.sf-careers.sf-overlay.open{display:flex}
+.sf-careers.sf-overlay .sf-form-box{width:100%;max-width:860px;margin:auto;position:relative;border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.55);outline:0}
+.sf-careers .sf-form-box h3{padding-right:40px}
+.sf-careers .sf-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;padding:4px 10px}
+.sf-careers .sf-x:hover{color:var(--accent)}
+</style>
+
+<div class="sf-wrap">
+  <div class="sf-hero">
+    <h2>Join Our Team</h2>
+    <p>We deliver enterprise ERP and AI-enabled digital transformation projects in Egypt. Flexible full-time, part-time and project-based opportunities. Cairo-based candidates preferred.</p>
+  </div>
+
+  <div class="sf-jobs" id="sf-jobs"></div>
+  <div class="sf-general"><p>Don't see your role? Send us a general application.</p><button type="button" class="sf-btn ghost" id="sf-general">General application</button></div>
+  <div class="sf-careers sf-overlay" id="sf-overlay" aria-hidden="true">
+  <div class="sf-form-box" id="sf-apply" role="dialog" aria-modal="true" aria-label="Job application" tabindex="-1">
+    <button type="button" class="sf-x" id="sf-close" aria-label="Close">&times;</button>
+    <div id="sf-form-wrap">
+      <h3 id="sf-title">Apply Now</h3>
+      <p>Tell us about yourself, your expectations and the projects you have built. You can also reach us at info@simplifaiit.com or on WhatsApp at +20 104 110 6646.</p>
+      <form id="sf-form" novalidate>
+        <div class="sf-stack">
+
+          <h4 class="sf-sec first">About you</h4>
+          <div class="sf-grid two">
+            <div class="sf-q" data-name="name" data-label="Full name" data-required="1">
+              <label for="sf-name">Full name <span class="req">*</span></label>
+              <input type="text" id="sf-name" autocomplete="name" maxlength="120"><div class="sf-err"></div></div>
+            <div class="sf-q" data-name="email" data-label="Email" data-required="1">
+              <label for="sf-email">Email <span class="req">*</span></label>
+              <input type="email" id="sf-email" autocomplete="email" maxlength="160"><div class="sf-err"></div></div>
+          </div>
+          <div class="sf-grid two">
+            <div class="sf-q" data-name="phone" data-label="Phone / WhatsApp" data-required="1">
+              <label for="sf-phone">Phone / WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="sf-phone" autocomplete="tel" maxlength="30" placeholder="+20 1xx xxx xxxx"><div class="sf-err"></div></div>
+            <div class="sf-q" data-name="city" data-label="Current city / country" data-required="1">
+              <label for="sf-city">Current city / country <span class="req">*</span></label>
+              <input type="text" id="sf-city" autocomplete="address-level2" maxlength="80" placeholder="e.g. Cairo, Egypt"><div class="sf-err"></div></div>
+          </div>
+
+          <h4 class="sf-sec">Role</h4>
+          <div class="sf-q" data-name="position" data-label="Position applied for" data-required="1">
+            <label for="sf-position">Position you are applying for <span class="req">*</span></label>
+            <select id="sf-position"></select><div class="sf-err"></div></div>
+          <div class="sf-stack" id="sf-extra"></div>
+
+          <h4 class="sf-sec">Work preferences</h4>
+          <div class="sf-q" data-name="employment_types" data-label="Preferred engagement" data-required="1">
+            <label>Preferred engagement <span class="req">*</span></label>
+            <div class="sf-chks">
+              <label class="sf-chk"><input type="checkbox" value="Full-time"><span>Full-time</span></label>
+              <label class="sf-chk"><input type="checkbox" value="Part-time"><span>Part-time</span></label>
+              <label class="sf-chk"><input type="checkbox" value="Project-based"><span>Project-based</span></label>
+            </div>
+            <div class="sf-hint">Select all that suit you.</div><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="work_modes" data-label="Preferred work type" data-required="1">
+            <label>Preferred work type <span class="req">*</span></label>
+            <div class="sf-chks">
+              <label class="sf-chk"><input type="checkbox" value="On-site"><span>On-site</span></label>
+              <label class="sf-chk"><input type="checkbox" value="Hybrid"><span>Hybrid</span></label>
+              <label class="sf-chk"><input type="checkbox" value="Remote"><span>Remote</span></label>
+            </div>
+            <div class="sf-hint">Select all that suit you.</div><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="salary" data-label="Expected salary" data-required="1">
+            <label for="sf-salary">Expected salary <span class="req">*</span></label>
+            <div class="sf-salary">
+              <input type="number" id="sf-salary" name="salary_amount" min="0" step="any" inputmode="decimal" placeholder="e.g. 25000">
+              <select name="salary_currency" aria-label="Currency"><option>EGP</option><option>USD</option></select>
+              <select name="salary_basis" aria-label="Pay basis"><option>per month</option><option>per hour</option><option>per project</option></select>
+            </div>
+            <div class="sf-hint">An approximate number is fine. Net or gross, tell us in your message if it matters.</div><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="start_date" data-label="Earliest start date" data-required="1">
+            <label for="sf-start">When can you start? <span class="req">*</span></label>
+            <select id="sf-start">
+              <option value="">Select</option><option>Immediately</option><option>Within 2 weeks</option><option>Within a month</option><option>More than a month</option>
+            </select><div class="sf-err"></div></div>
+
+          <h4 class="sf-sec">Experience and projects</h4>
+          <div class="sf-q" data-name="experience_years" data-label="Total years of professional experience" data-required="1">
+            <label for="sf-exp">Total years of professional experience <span class="req">*</span></label>
+            <select id="sf-exp">
+              <option value="">Select</option><option>Fresh graduate</option><option>Less than 1 year</option><option>1 to 3 years</option><option>3 to 5 years</option><option>5 to 8 years</option><option>8+ years</option>
+            </select><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="current_role" data-label="Current or most recent job title and company">
+            <label for="sf-role">Current or most recent job title and company (optional)</label>
+            <input type="text" id="sf-role" maxlength="160"><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="projects" data-label="Projects built or worked on" data-required="1">
+            <label for="sf-projects">Projects you have built or worked on <span class="req">*</span></label>
+            <textarea id="sf-projects" maxlength="2500" placeholder="For each project: what it was, your role, tools used and the result"></textarea>
+            <div class="sf-hint">Describe 1 to 3 projects. Real client work, personal projects and graduation projects all count.</div><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="links" data-label="Links (GitHub / portfolio / LinkedIn)">
+            <label for="sf-links">Links: GitHub, portfolio, LinkedIn, demos (optional)</label>
+            <textarea id="sf-links" maxlength="800" style="min-height:72px" placeholder="One link per line"></textarea><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="cv" data-label="CV" data-required="1">
+            <label for="sf-cv">CV <span class="req">*</span></label>
+            <label class="sf-file" for="sf-cv" style="font-weight:400;margin:0">
+              <input type="file" id="sf-cv" accept=".pdf,.doc,.docx">
+              <span id="sf-cv-label">Tap to upload your CV<br>PDF, DOC or DOCX, up to 5 MB</span>
+            </label><div class="sf-err"></div></div>
+
+          <h4 class="sf-sec">Final steps</h4>
+          <div class="sf-q" data-name="source" data-label="How did you hear about us">
+            <label for="sf-source">How did you hear about us? (optional)</label>
+            <select id="sf-source">
+              <option value="">Select</option><option>LinkedIn</option><option>Our website</option><option>Friend or colleague</option><option>WhatsApp group</option><option>Other</option>
+            </select><div class="sf-err"></div></div>
+          <div class="sf-q" data-name="message" data-label="Additional message">
+            <label for="sf-msg">Anything else you would like us to know? (optional)</label>
+            <textarea id="sf-msg" maxlength="1500"></textarea><div class="sf-err"></div></div>
+          <div class="sf-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="sf-website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="sf-consent">
+            <label class="sf-chk"><input type="checkbox" id="sf-consent"><span>I agree that SimplifAi IT may store and process my data to evaluate my application.</span></label>
+            <div class="sf-err" id="sf-consent-err"></div></div>
+        </div>
+        <div class="sf-actions"><button type="submit" class="sf-btn" id="sf-submit">Submit Application</button></div>
+        <div class="sf-status" id="sf-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="sf-success" id="sf-success" tabindex="-1">
+      <h3>Application received</h3>
+      <p>Thank you for applying. Our team will review your application and contact you by email or WhatsApp.</p>
+      <div class="sf-demo" id="sf-demo" style="display:none">Preview mode: the form is not connected to a webhook yet, so nothing was sent.</div>
+      <button type="button" class="sf-btn" id="sf-again">Close</button>
+    </div>
+  </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  Array.prototype.forEach.call(document.body.querySelectorAll(":scope > .sf-overlay"), function (n) { n.remove(); });
+  var openApply = function () {};
+  var WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby9DLtJxl9gVipd7ssGoEgAQ0hUFDKzhhLZZLlFCpVsvmj6YfdbdxltqevR4l3xrFX7/exec";
+  var FALLBACK_EMAIL = "info@simplifaiit.com";
+  var FALLBACK_WHATSAPP = "+20 104 110 6646";
+  var MAX_MB = 5;
+
+  var GENERAL = { title: "General requirements", items: [
+    "Minimum 5 years of relevant professional experience, with proven hands-on Odoo Enterprise implementation experience",
+    "Strong techno-functional capabilities: business process analysis, solution design, system configuration, customization and integration",
+    "Ability to translate complex business requirements into practical, scalable ERP solutions",
+    "Familiarity with Odoo Enterprise, Odoo.sh, APIs and AI-enabled automation is highly desirable",
+    "Strong communication, problem-solving and client-facing consulting skills"] };
+
+  var Q_ODOO_YEARS = { name: "odoo_years", label: "Years of hands-on Odoo implementation experience", type: "select", required: true,
+    options: ["Less than 1 year", "1 to 3 years", "3 to 5 years", "5 to 8 years", "8+ years"] };
+  var Q_ODOO_VERSIONS = { name: "odoo_versions", label: "Odoo versions and editions you have worked with", type: "text", required: true,
+    placeholder: "e.g. 16, 17, 18, Enterprise, Odoo.sh" };
+  var Q_AI_LEVEL = { name: "ai_level", label: "Experience with APIs and AI-enabled automation (n8n, LLMs, RPA)", type: "select", required: false,
+    options: ["None yet", "Basic", "Hands-on in projects", "Advanced"] };
+
+  var JOBS = [
+    { title: "Odoo Financial & Accounting Consultant", dept: "Senior Techno-Functional", location: "Cairo, Egypt", type: "Full-time / Part-time / Project-based",
+      summary: "Lead Odoo financial implementations for enterprise clients in Egypt, from accounting localization to e-invoicing and reporting.",
+      sections: [
+        { title: "Required expertise", items: [
+          "Odoo Enterprise Financials and Egyptian accounting localization",
+          "Egyptian Tax Authority (ETA) e-invoicing integration, VAT, withholding taxes and statutory requirements",
+          "Financial controlling, budgeting, cost centers and project profitability",
+          "Accounts payable, accounts receivable, fixed assets and cash management",
+          "Month-end and year-end closing, financial statement generation and reconciliation",
+          "Financial dashboards, management reporting and KPIs"] },
+        GENERAL ],
+      questions: [
+        Q_ODOO_YEARS, Q_ODOO_VERSIONS,
+        { name: "eta_einvoicing", label: "Have you implemented ETA e-invoicing in Odoo?", type: "select", required: true, options: ["Yes, live in production", "Yes, tested only", "No"] },
+        { name: "finance_projects", label: "Odoo finance implementations you led or took part in", type: "select", required: true, options: ["0", "1 to 2", "3 to 5", "More than 5"] },
+        { name: "finance_background", label: "Accounting background or certifications", type: "text", required: false, placeholder: "e.g. B.Com Accounting, ACCA, CMA" },
+        { name: "finance_case", label: "Describe one finance implementation you delivered: the challenge and your role", type: "textarea", required: true },
+        Q_AI_LEVEL ] },
+
+    { title: "Odoo Facility Management & Maintenance Consultant", dept: "Senior Techno-Functional", location: "Cairo, Egypt", type: "Full-time / Part-time / Project-based",
+      summary: "Design and implement Odoo for facility management, real estate and maintenance operations.",
+      sections: [
+        { title: "Required expertise", items: [
+          "Facility management, real estate and property management business processes",
+          "Preventive and corrective maintenance, work orders and asset lifecycle management",
+          "Procurement, contracting, subcontractor management and progress billing (المستخلصات)",
+          "Fleet management, equipment maintenance, spare parts and operational cost control",
+          "Operational dashboards, service-level agreements (SLAs) and performance KPIs"] },
+        GENERAL ],
+      questions: [
+        Q_ODOO_YEARS, Q_ODOO_VERSIONS,
+        { name: "fm_modules", label: "Which of these have you implemented in Odoo?", type: "checkbox", required: true,
+          options: ["Maintenance (preventive and corrective)", "Work orders and assets", "Purchase and procurement", "Subcontractors and progress billing", "Fleet", "Helpdesk and SLAs", "Dashboards and KPIs", "Real estate / property management"] },
+        { name: "fm_case", label: "Describe a facility, real estate or maintenance project you worked on and your role", type: "textarea", required: true },
+        Q_AI_LEVEL ] },
+
+    { title: "Fresh Graduate: Junior Odoo & AI Automation", dept: "Engineering", location: "Cairo, Egypt", type: "Part-time / Project-based",
+      summary: "Start your career on real Odoo and AI automation projects, working alongside our senior consultants and engineers.",
+      sections: [
+        { title: "What you'll do", items: [
+          "Assist with Odoo configuration, testing and documentation",
+          "Support the team on automation workflows and integrations",
+          "Learn on live client projects with guidance from senior team members"] },
+        { title: "What we're looking for", items: [
+          "Fresh graduate or final-year student (engineering, computer science, information systems or accounting)",
+          "Interest in ERP, Odoo or AI automation; basic Python or Odoo knowledge is a plus",
+          "Good English, eager to learn and available for part-time or project-based work"] } ],
+      questions: [
+        { name: "university", label: "University and major", type: "text", required: true, placeholder: "e.g. Mansoura University, Communications Engineering" },
+        { name: "grad_year", label: "Graduation year (or expected)", type: "select", required: true, options: ["2027 or later", "2026", "2025", "2024", "Earlier"] },
+        { name: "skills", label: "What do you already know?", type: "checkbox", required: false,
+          options: ["Python", "SQL / PostgreSQL", "Odoo", "JavaScript", "n8n or workflow automation", "LLM APIs and AI agents", "Accounting", "Git"] },
+        { name: "interest", label: "Which area interests you most?", type: "select", required: true, options: ["Odoo development", "Odoo functional / ERP consulting", "AI automation", "Not sure yet"] },
+        { name: "weekly_hours", label: "Hours per week you can commit", type: "select", required: true, options: ["Up to 10", "10 to 20", "20 to 30", "30 or more"] } ] }
+  ];
+
+  var GENERAL_APP = { title: "General application", questions: [
+    { name: "expertise", label: "Your main area of expertise", type: "select", required: true,
+      options: ["Odoo development", "Odoo functional / consulting", "Finance and accounting systems", "Facility and maintenance systems", "AI and automation", "Sales and business development", "Other"] },
+    { name: "expertise_note", label: "What would you like to work on with us?", type: "textarea", required: false } ] };
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function addOption(sel, value, label) { var o = el("option", "", label); o.value = value; sel.appendChild(o); }
+  function list(title, items) {
+    var d = el("div"); d.appendChild(el("h4", "", title));
+    var ul = el("ul"); items.forEach(function (i) { ul.appendChild(el("li", "", i)); }); d.appendChild(ul); return d;
+  }
+
+  /* ================= SECTION 1: job cards ================= */
+  function initJobs() {
+    var jobsEl = $("sf-jobs");
+    JOBS.forEach(function (j) {
+      var card = el("article", "sf-job");
+      card.appendChild(el("h3", "", j.title));
+      var tags = el("div", "sf-tags");
+      [j.dept, j.location, j.type].forEach(function (t) { tags.appendChild(el("span", "sf-tag", t)); });
+      card.appendChild(tags);
+      card.appendChild(el("p", "", j.summary));
+      var det = el("div", "sf-details");
+      j.sections.forEach(function (sec) { det.appendChild(list(sec.title, sec.items)); });
+      card.appendChild(det);
+      var act = el("div", "sf-actions");
+      var more = el("button", "sf-btn ghost", "View details"); more.type = "button"; more.setAttribute("aria-expanded", "false");
+      more.onclick = function () {
+        var open = card.classList.toggle("open");
+        more.textContent = open ? "Hide details" : "View details";
+        more.setAttribute("aria-expanded", open);
+      };
+      var apply = el("button", "sf-btn", "Apply"); apply.type = "button";
+      apply.onclick = function () { openApply(j.title); };
+      act.appendChild(more); act.appendChild(apply); card.appendChild(act);
+      jobsEl.appendChild(card);
+    });
+    $("sf-general").onclick = function () { openApply(GENERAL_APP.title); };
+  }
+
+  /* ================= SECTION 2: application form ================= */
+  function initForm() {
+    var select = $("sf-position"), form = $("sf-form"), extra = $("sf-extra"), cv = $("sf-cv");
+    function byName(n) { return form.querySelector('.sf-q[data-name="' + n + '"]'); }
+
+    var ph = el("option", "", "Select a position"); ph.value = ""; select.appendChild(ph);
+    JOBS.forEach(function (j) { addOption(select, j.title, j.title); });
+    addOption(select, GENERAL_APP.title, "General application (no specific role)");
+
+    function buildQ(q) {
+      var id = "sf-q-" + q.name;
+      var wrap = el("div", "sf-q");
+      wrap.dataset.name = "q_" + q.name; wrap.dataset.label = q.label;
+      if (q.required) wrap.dataset.required = "1";
+      var lab = el("label", "", q.label + (q.required ? " " : " (optional)"));
+      if (q.required) lab.appendChild(el("span", "req", "*"));
+      if (q.type !== "checkbox") lab.setAttribute("for", id);
+      wrap.appendChild(lab);
+      var c;
+      if (q.type === "textarea") { c = el("textarea"); c.maxLength = 1500; }
+      else if (q.type === "select") {
+        c = el("select"); addOption(c, "", "Select");
+        q.options.forEach(function (o) { addOption(c, o, o); });
+      } else if (q.type === "checkbox") {
+        c = el("div", "sf-chks");
+        q.options.forEach(function (o) {
+          var l = el("label", "sf-chk"), i = el("input"); i.type = "checkbox"; i.value = o;
+          l.appendChild(i); l.appendChild(el("span", "", o)); c.appendChild(l);
+        });
+      } else { c = el("input"); c.type = "text"; c.maxLength = 200; }
+      if (q.type !== "checkbox") c.id = id;
+      if (q.placeholder) c.placeholder = q.placeholder;
+      wrap.appendChild(c);
+      if (q.type === "checkbox") wrap.appendChild(el("div", "sf-hint", "Select all that apply."));
+      wrap.appendChild(el("div", "sf-err"));
+      return wrap;
+    }
+    function renderExtra() {
+      extra.innerHTML = "";
+      var pos = select.value; if (!pos) return;
+      var job = JOBS.filter(function (j) { return j.title === pos; })[0] || GENERAL_APP;
+      if (!job.questions || !job.questions.length) return;
+      extra.appendChild(el("h4", "sf-sec", "Questions for this role"));
+      job.questions.forEach(function (q) { extra.appendChild(buildQ(q)); });
+    }
+    select.addEventListener("change", renderExtra);
+
+    /* popup open / close */
+    var overlay = $("sf-overlay"), ttl = $("sf-title"), prevHtml = "", prevBody = "";
+    function setTitle() {
+      ttl.textContent = !select.value ? "Apply Now" : (select.value === GENERAL_APP.title ? "General application" : "Apply: " + select.value);
+    }
+    select.addEventListener("change", setTitle);
+    function closeApply() {
+      if (!overlay.classList.contains("open")) return;
+      overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true");
+      document.documentElement.style.overflow = prevHtml; document.body.style.overflow = prevBody;
+      $("sf-success").style.display = "none"; $("sf-form-wrap").style.display = "block";
+    }
+    openApply = function (title) {
+      if (overlay.parentNode !== document.body) document.body.appendChild(overlay);
+      select.value = title; renderExtra(); setTitle();
+      if (!overlay.classList.contains("open")) {
+        prevHtml = document.documentElement.style.overflow; prevBody = document.body.style.overflow;
+        document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden";
+      }
+      overlay.classList.add("open"); overlay.setAttribute("aria-hidden", "false");
+      overlay.scrollTop = 0; $("sf-apply").focus();
+    };
+    $("sf-close").onclick = closeApply;
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeApply(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeApply(); });
+
+    function cvLabel() {
+      var f = cv.files[0], box = $("sf-cv-label");
+      box.innerHTML = "";
+      if (f) { box.appendChild(el("b", "", f.name)); box.appendChild(document.createTextNode((f.size / 1048576).toFixed(2) + " MB, tap to change")); }
+      else { box.appendChild(document.createTextNode("Tap to upload your CV")); box.appendChild(document.createElement("br")); box.appendChild(document.createTextNode("PDF, DOC or DOCX, up to " + MAX_MB + " MB")); }
+    }
+    cv.addEventListener("change", cvLabel);
+
+    function readFile(file) {
+      return new Promise(function (resolve, reject) {
+        var r = new FileReader();
+        r.onload = function () { resolve(String(r.result).split(",")[1]); };
+        r.onerror = function () { reject(r.error); };
+        r.readAsDataURL(file);
+      });
+    }
+
+    function val(q) {
+      var checks = q.querySelectorAll("input[type=checkbox]");
+      if (checks.length) {
+        return Array.prototype.filter.call(checks, function (c) { return c.checked; }).map(function (c) { return c.value; }).join(", ");
+      }
+      if (q.dataset.name === "salary") {
+        var a = form.elements.salary_amount.value.trim();
+        return a ? a + " " + form.elements.salary_currency.value + " " + form.elements.salary_basis.value : "";
+      }
+      var c = q.querySelector("input,select,textarea");
+      return c ? c.value.trim() : "";
+    }
+
+    function validate() {
+      var ok = true, first = null;
+      Array.prototype.forEach.call(form.querySelectorAll(".sf-err"), function (n) { n.textContent = ""; });
+      function bad(q, msg) {
+        var e = q.querySelector(".sf-err");
+        if (e.textContent) return;
+        e.textContent = msg; ok = false; if (!first) first = q;
+      }
+      Array.prototype.forEach.call(form.querySelectorAll(".sf-q"), function (q) {
+        if (q.dataset.required === "1" && !val(q)) bad(q, q.querySelector("input[type=checkbox]") ? "Please select at least one option." : "This field is required.");
+      });
+      if (val(byName("name")).length < 2) bad(byName("name"), "Please enter your full name.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val(byName("email")))) bad(byName("email"), "Please enter a valid email.");
+      if (!/^[+\d][\d\s\-()]{6,}$/.test(val(byName("phone")))) bad(byName("phone"), "Please enter a valid phone number.");
+      var amt = parseFloat(form.elements.salary_amount.value);
+      if (!(amt > 0)) bad(byName("salary"), "Please enter your expected salary as a number.");
+      if (val(byName("projects")).length < 30) bad(byName("projects"), "Please describe at least one project in a few sentences.");
+      var f = cv.files[0], cq = byName("cv");
+      if (!f) bad(cq, "Please upload your CV.");
+      else if (!/\.(pdf|docx?)$/i.test(f.name)) bad(cq, "CV must be a PDF, DOC or DOCX file.");
+      else if (f.size > MAX_MB * 1048576) bad(cq, "File is too large (max " + MAX_MB + " MB).");
+      if (!$("sf-consent").checked) {
+        $("sf-consent-err").textContent = "Please accept to continue."; ok = false;
+        if (!first) first = $("sf-consent");
+      }
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return ok;
+    }
+
+    function showSuccess(demo) {
+      $("sf-form-wrap").style.display = "none";
+      $("sf-success").style.display = "block";
+      $("sf-demo").style.display = demo ? "block" : "none";
+      $("sf-success").focus();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = $("sf-status"), btn = $("sf-submit");
+      status.className = "sf-status"; status.textContent = "";
+      if ($("sf-website").value) { showSuccess(false); return; }
+      if (!validate()) { status.className = "sf-status error"; status.textContent = "Please fix the highlighted fields."; return; }
+
+      var f = cv.files[0], fields = {}, items = [], lines = [];
+      Array.prototype.forEach.call(form.querySelectorAll(".sf-q"), function (q) {
+        var n = q.dataset.name; if (n === "cv") return;
+        var v = val(q);
+        if (n === "salary") {
+          fields.salary_amount = form.elements.salary_amount.value.trim();
+          fields.salary_currency = form.elements.salary_currency.value;
+          fields.salary_basis = form.elements.salary_basis.value;
+        } else fields[n] = v;
+        items.push({ field: n, question: q.dataset.label, answer: v });
+        lines.push(q.dataset.label + ": " + (v || "-"));
+      });
+      var payload = {
+        fields: fields, answers: items, summary: lines.join("\n"),
+        consent: true, submitted_at: new Date().toISOString(), source_page: location.href
+      };
+
+      btn.disabled = true; btn.textContent = "Sending...";
+      var finish = function () { btn.disabled = false; btn.textContent = "Submit Application"; };
+      var reset = function () { form.reset(); extra.innerHTML = ""; cvLabel(); };
+
+      if (!WEBHOOK_URL) { setTimeout(function () { finish(); reset(); showSuccess(true); }, 700); return; }
+
+      readFile(f)
+        .then(function (b64) {
+          payload.cv = { name: f.name, type: f.type || "application/octet-stream", base64: b64 };
+          return fetch(WEBHOOK_URL, { method: "POST", body: JSON.stringify(payload) });
+        })
+        .then(function (r) { return r.text(); })
+        .then(function (t) { if (t.indexOf('"ok":true') === -1) throw new Error(t); finish(); reset(); showSuccess(false); })
+        .catch(function () {
+          finish();
+          status.className = "sf-status error";
+          status.textContent = "Something went wrong. Please try again, or send your CV by email to " + FALLBACK_EMAIL + " or on WhatsApp at " + FALLBACK_WHATSAPP + ".";
+        });
+    });
+
+    $("sf-again").onclick = closeApply;
+  }
+
+  initForm(); initJobs();
+})();
+</script>
+</section>

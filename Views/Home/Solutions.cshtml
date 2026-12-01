@@ -1,0 +1,136 @@
+@model SimplifAiWeb.Models.SiteContent
+
+<!-- Hero -->
+<section class="sf-section sf-section--dark sf-grid-bg" style="padding-top:76px;padding-bottom:76px;">
+    <div class="sf-container">
+        <div style="max-width:780px;">
+            <div class="sf-eyebrow sf-eyebrow--dark">@Model.SolutionsHeroEyebrow</div>
+            <h1 class="sf-hero__title">
+                @Model.SolutionsHeroTitleStart<span>@Model.SolutionsHeroTitleHighlight</span>
+            </h1>
+            <p class="sf-hero__subtitle" style="margin-bottom:28px;">@Model.SolutionsHeroSubtitle</p>
+            <div class="sf-hero__actions" style="margin-bottom:0;">
+                <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                    @Model.SolutionsHeroCta1
+                </a>
+                <a href="/services" class="sf-btn sf-btn--ghost-dark">
+                    @Model.SolutionsHeroCta2
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive AI Catalog -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.AiCatalogEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.AiCatalogTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.AiCatalogDesc</p>
+        </div>
+
+        <div class="sf-tabs" role="tablist">
+            @for (var i = 0; i < Model.AiCategories.Count; i++)
+            {
+                var cat = Model.AiCategories[i];
+                var activeClass = i == 0 ? "is-active" : string.Empty;
+                <button type="button"
+                        role="tab"
+                        aria-selected="@(i == 0 ? "true" : "false")"
+                        data-sf-tab="@cat.Key"
+                        class="sf-tab @activeClass">
+                    @cat.Label
+                </button>
+            }
+        </div>
+
+        <div class="sf-grid-3">
+            @foreach (var sol in Model.AiSolutions)
+            {
+                <article class="sf-card" data-sf-category="@sol.CategoryKey">
+                    <span class="sf-card__badge">@sol.CategoryLabel</span>
+                    <h3 class="sf-card__title">@sol.Title</h3>
+                    <p class="sf-card__body">@sol.Description</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Beyond ERP Connected Ecosystem -->
+<section class="sf-section sf-section--dark sf-grid-bg">
+    <div class="sf-container">
+        <div class="sf-section-head sf-section-head--center">
+            <div class="sf-eyebrow sf-eyebrow--dark">@Model.BeyondErpEyebrow</div>
+            <h2 class="sf-section-title" style="color:#ffffff;">@Model.EcosystemTitle</h2>
+            <p class="sf-section-desc" style="color:rgba(226,232,240,0.84);">@Model.EcosystemDesc</p>
+        </div>
+
+        <div class="sf-grid-4">
+            @for (var i = 0; i < Model.BeyondErpPillars.Count; i++)
+            {
+                var p = Model.BeyondErpPillars[i];
+                <div class="sf-card sf-card--dark" style="padding:24px;">
+                    <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#38bdf8;margin-bottom:10px;">
+                        @($"0{i + 1}")
+                    </span>
+                    <h3 class="sf-card__title" style="font-size:18px;">@p.Name</h3>
+                    <p class="sf-card__body" style="font-size:14px;">@p.Detail</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Interactive FAQ -->
+<section class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-section-head sf-section-head--center">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.FaqEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.FaqTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.FaqDesc</p>
+        </div>
+
+        <div class="sf-faq-list">
+            @for (var i = 0; i < Model.Faqs.Count; i++)
+            {
+                var faq = Model.Faqs[i];
+                var openClass = i == 0 ? "is-open" : string.Empty;
+                <div class="sf-faq-item @openClass">
+                    <button type="button" class="sf-faq-trigger" data-sf-faq-trigger aria-expanded="@(i == 0 ? "true" : "false")">
+                        <span>@faq.Question</span>
+                        <svg class="sf-faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="sf-faq-content">@faq.Answer</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="sf-section sf-section--compact sf-section--white">
+    <div class="sf-container">
+        <div class="sf-cta-banner">
+            <div style="max-width:620px;">
+                <h2 style="font-size:clamp(26px,3vw,36px);font-weight:700;color:#ffffff;margin-bottom:12px;">
+                    @Model.SolutionsCtaTitle
+                </h2>
+                <p style="font-size:16px;color:rgba(226,232,240,0.85);margin-bottom:0;">
+                    @Model.SolutionsCtaDesc
+                </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                    @Model.WhatsAppUs
+                </a>
+                <a href="/about#contact" class="sf-btn sf-btn--ghost-dark">
+                    @Model.ContactTeamBtn
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

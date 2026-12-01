@@ -1,0 +1,70 @@
+@model SimplifAiWeb.Models.SiteContent
+@{
+    var formSource = ViewData["ContactFormSource"]?.ToString() ?? "website";
+    var formTitle = ViewData["ContactFormTitle"]?.ToString() ?? Model.Form.AboutFormTitle;
+    var formSubtitle = ViewData["ContactFormSubtitle"]?.ToString() ?? Model.Form.AboutFormSubtitle;
+}
+
+<div class="sf-form-card" data-sf-contact-wrapper>
+    <h3 style="font-size:25px;font-weight:700;color:#111a40;margin-bottom:8px;">@formTitle</h3>
+    <p style="font-size:15px;color:#475569;margin-bottom:24px;">@formSubtitle</p>
+
+    <div data-sf-contact-success class="sf-hidden" style="padding:28px;border-radius:16px;background:#f0fdf4;border:1px solid #bbf7d0;text-align:center;">
+        <h4 style="font-size:20px;font-weight:700;color:#14532d;margin-bottom:8px;">@Model.Form.SuccessTitle</h4>
+        <p style="font-size:15px;color:#166534;margin-bottom:20px;">@Model.Form.SuccessBody</p>
+        <button type="button" class="sf-btn sf-btn--navy sf-btn--sm" data-sf-contact-reset>@Model.Form.SendAnother</button>
+    </div>
+
+    <form data-sf-contact-form
+          data-sf-source="@formSource"
+          data-fallback-email="@Model.Email"
+          data-msg-required="@Model.Form.ValidationRequired"
+          data-msg-email="@Model.Form.ValidationEmail"
+          novalidate>
+        <div class="sf-grid-2" style="gap:16px;">
+            <div class="sf-field">
+                <label class="sf-label" for="@formSource-name">@Model.Form.FullName</label>
+                <input id="@formSource-name" name="name" type="text" class="sf-input" placeholder="@Model.Form.FullNamePlaceholder" required />
+            </div>
+            <div class="sf-field">
+                <label class="sf-label" for="@formSource-email">@Model.Form.WorkEmail</label>
+                <input id="@formSource-email" name="email" type="email" class="sf-input" placeholder="@Model.Form.WorkEmailPlaceholder" required />
+            </div>
+        </div>
+
+        <div class="sf-grid-2" style="gap:16px;">
+            <div class="sf-field">
+                <label class="sf-label" for="@formSource-company">@Model.Form.Organization</label>
+                <input id="@formSource-company" name="company" type="text" class="sf-input" placeholder="@Model.Form.OrganizationPlaceholder" />
+            </div>
+            <div class="sf-field">
+                <label class="sf-label" for="@formSource-topic">@Model.Form.PrimaryFocus</label>
+                <select id="@formSource-topic" name="topic" class="sf-select">
+                    @foreach (var opt in Model.Form.FocusOptions)
+                    {
+                        <option value="@opt">@opt</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <div class="sf-field">
+            <label class="sf-label" for="@formSource-message">@Model.Form.MessageLabel</label>
+            <textarea id="@formSource-message" name="message" class="sf-textarea" placeholder="@Model.Form.MessagePlaceholder" required></textarea>
+        </div>
+
+        <p data-sf-contact-error class="sf-hidden" style="font-size:13.5px;color:#dc2626;margin-bottom:16px;font-weight:500;"></p>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <button type="submit" class="sf-btn sf-btn--primary" data-loading="@Model.Form.SendingBtn">
+                @Model.Form.SubmitBtn
+            </button>
+            <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--ghost-light">
+                @Model.Form.WhatsAppDirect
+            </a>
+            <a href="mailto:@Model.Email" class="sf-btn sf-btn--ghost-light">
+                @Model.EmailUs
+            </a>
+        </div>
+    </form>
+</div>

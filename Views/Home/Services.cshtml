@@ -1,0 +1,149 @@
+@model SimplifAiWeb.Models.SiteContent
+@{
+    ViewData["ContactFormSource"] = "services_consultation";
+    ViewData["ContactFormTitle"] = Model.Form.ServicesFormTitle;
+    ViewData["ContactFormSubtitle"] = Model.Form.ServicesFormSubtitle;
+}
+
+<!-- Hero -->
+<section class="sf-section sf-section--dark sf-grid-bg" style="padding-top:76px;padding-bottom:76px;">
+    <div class="sf-container">
+        <div style="max-width:780px;">
+            <div class="sf-eyebrow sf-eyebrow--dark">@Model.ServicesHeroEyebrow</div>
+            <h1 class="sf-hero__title">
+                @Model.ServicesHeroTitleStart<span>@Model.ServicesHeroTitleHighlight</span>
+            </h1>
+            <p class="sf-hero__subtitle" style="margin-bottom:28px;">@Model.ServicesHeroSubtitle</p>
+            <div class="sf-hero__actions" style="margin-bottom:0;">
+                <a href="#consultation" class="sf-btn sf-btn--primary">@Model.BookConsultation</a>
+                <a href="/solutions" class="sf-btn sf-btn--ghost-dark">@Model.ExploreAiSolutions</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dual-Track Enterprise Platforms -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.PlatformExpertiseEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.PlatformExpertiseTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.PlatformExpertiseDesc</p>
+        </div>
+
+        <div class="sf-grid-2">
+            <div class="sf-card" style="padding:34px;border-top:4px solid #146fd6;">
+                <span class="sf-card__badge">@Model.OpenSourceBadge</span>
+                <h3 class="sf-card__title" style="font-size:24px;">@Model.OpenSourceTitle</h3>
+                <p class="sf-card__body" style="margin-bottom:22px;">@Model.OpenSourceDesc</p>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    @foreach (var item in Model.OpenSourcePlatforms)
+                    {
+                        <div style="padding:14px 16px;border-radius:12px;background:#f5f7fc;border:1px solid rgba(15,23,42,0.06);">
+                            <strong style="display:block;font-size:15px;color:#111a40;margin-bottom:4px;">@item.Name</strong>
+                            <p style="font-size:13.5px;color:#475569;margin-bottom:0;">@item.Detail</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="sf-card" style="padding:34px;border-top:4px solid #111a40;">
+                <span class="sf-card__badge" style="color:#111a40;">@Model.EnterpriseBadge</span>
+                <h3 class="sf-card__title" style="font-size:24px;">@Model.EnterpriseTitle</h3>
+                <p class="sf-card__body" style="margin-bottom:22px;">@Model.EnterpriseDesc</p>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    @foreach (var item in Model.EnterpriseSystems)
+                    {
+                        <div style="padding:14px 16px;border-radius:12px;background:#f5f7fc;border:1px solid rgba(15,23,42,0.06);">
+                            <strong style="display:block;font-size:15px;color:#111a40;margin-bottom:4px;">@item.Name</strong>
+                            <p style="font-size:13.5px;color:#475569;margin-bottom:0;">@item.Detail</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9-Step End-to-End Lifecycle -->
+<section class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.LifecycleEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.LifecycleTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.LifecycleDesc</p>
+        </div>
+
+        <div class="sf-grid-3">
+            @foreach (var svc in Model.LifecycleServices)
+            {
+                <div class="sf-card" style="padding:26px;">
+                    <span style="font-family:var(--sf-font-heading);font-size:13px;font-weight:700;color:#146fd6;margin-bottom:10px;">
+                        @Model.PhasePrefix @svc.Number
+                    </span>
+                    <h3 class="sf-card__title" style="font-size:19px;">@svc.Title</h3>
+                    <p class="sf-card__body" style="font-size:14.5px;">@svc.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Intelligent Automation -->
+<section class="sf-section sf-section--dark sf-grid-bg">
+    <div class="sf-container">
+        <div class="sf-hero__grid" style="gap:44px;">
+            <div>
+                <div class="sf-eyebrow sf-eyebrow--dark">@Model.AutomationEyebrow</div>
+                <h2 class="sf-section-title" style="color:#ffffff;">@Model.AutomationTitle</h2>
+                <p class="sf-section-desc" style="color:rgba(226,232,240,0.85);margin-bottom:18px;">@Model.AutomationDesc1</p>
+                <p style="font-size:15px;color:rgba(203,213,225,0.82);margin-bottom:28px;">@Model.AutomationDesc2</p>
+                <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                    @Model.AutomationCta
+                </a>
+            </div>
+
+            <div class="sf-arch-panel">
+                <div class="sf-arch-panel__header">
+                    <span class="sf-arch-panel__title">@Model.AutomationPanelTitle</span>
+                    <span class="sf-arch-panel__pill">@Model.AutomationPanelPill</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    @foreach (var item in Model.AutomationSolutions)
+                    {
+                        <span class="sf-chip sf-chip--dark" style="padding:9px 14px;font-size:13.5px;">
+                            @item
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Consultation Form -->
+<section id="consultation" class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-hero__grid" style="gap:48px;align-items:start;">
+            <div>
+                <div class="sf-eyebrow sf-eyebrow--light">@Model.ServicesConsultEyebrow</div>
+                <h2 class="sf-section-title" style="color:#111a40;">@Model.ServicesConsultTitle</h2>
+                <p class="sf-section-desc" style="color:#475569;margin-bottom:28px;">@Model.ServicesConsultDesc</p>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                    @foreach (var pt in Model.ServicesConsultPoints)
+                    {
+                        <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#111a40;font-weight:500;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#146fd6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>@pt</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @await Html.PartialAsync("_ContactForm", Model)
+        </div>
+    </div>
+</section>

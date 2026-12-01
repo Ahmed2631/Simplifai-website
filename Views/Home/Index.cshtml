@@ -1,0 +1,192 @@
+@model SimplifAiWeb.Models.SiteContent
+
+<!-- Hero Section -->
+<section class="sf-section sf-section--dark sf-grid-bg sf-hero">
+    <div class="sf-container">
+        <div class="sf-hero__grid">
+            <div>
+                <div class="sf-eyebrow sf-eyebrow--dark">@Model.HomeHeroEyebrow</div>
+                <h1 class="sf-hero__title">
+                    @Model.HomeHeroTitleStart<span>@Model.HomeHeroTitleHighlight</span>
+                </h1>
+                <p class="sf-hero__subtitle">@Model.HomeHeroSubtitle</p>
+                <div class="sf-hero__actions">
+                    <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                        @Model.BookConsultation
+                    </a>
+                    <a href="/services" class="sf-btn sf-btn--ghost-dark">
+                        @Model.ExploreServices
+                    </a>
+                </div>
+                <div class="sf-hero__meta">
+                    @foreach (var check in Model.HomeHeroChecks)
+                    {
+                        <span class="sf-hero__meta-item">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                            <span>@check</span>
+                        </span>
+                    }
+                </div>
+            </div>
+
+            <div class="sf-arch-panel">
+                <div class="sf-arch-panel__header">
+                    <span class="sf-arch-panel__title">@Model.IntegratedApproachTitle</span>
+                    <span class="sf-arch-panel__pill">@Model.OurPromisePill</span>
+                </div>
+                <div class="sf-pillar-list">
+                    @foreach (var pillar in Model.Methodology)
+                    {
+                        <div class="sf-pillar-row">
+                            <div class="sf-pillar-num">@pillar.Step</div>
+                            <div class="sf-pillar-text">
+                                <strong>@pillar.Title</strong>
+                                <span>@pillar.Short</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Platforms Strip -->
+<section class="sf-section sf-section--compact sf-section--surface">
+    <div class="sf-container">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+            <span style="font-size:12.5px;font-weight:700;color:#64748b;">
+                @Model.PlatformsLabel
+            </span>
+            <a href="/services" style="font-size:14px;font-weight:600;color:#146fd6;">
+                @Model.ViewCapabilities @(Model.IsRtl ? "←" : "→")
+            </a>
+        </div>
+        <div class="sf-grid-3" style="gap:14px;">
+            @foreach (var item in Model.Platforms)
+            {
+                <div style="background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:14px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                    <strong style="font-family:var(--sf-font-heading);font-size:18px;color:#111a40;" dir="ltr">@item.Name</strong>
+                    <span style="font-size:12.5px;font-weight:500;color:#64748b;">@item.Tag</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Beyond ERP / Capabilities -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.BeyondErpEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.BeyondErpTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.BeyondErpDesc</p>
+        </div>
+
+        <div class="sf-grid-3">
+            @foreach (var cap in Model.HomeCapabilities)
+            {
+                <article class="sf-card">
+                    <span class="sf-card__badge">@cap.Badge</span>
+                    <h3 class="sf-card__title">@cap.Title</h3>
+                    <p class="sf-card__body" style="flex:1;">@cap.Description</p>
+                    <div class="sf-chip-list">
+                        @foreach (var h in cap.Highlights)
+                        {
+                            <span class="sf-chip">@h</span>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 5-Stage Methodology -->
+<section class="sf-section sf-section--dark sf-grid-bg">
+    <div class="sf-container">
+        <div class="sf-section-head sf-section-head--center">
+            <div class="sf-eyebrow sf-eyebrow--dark">@Model.HowItWorksEyebrow</div>
+            <h2 class="sf-section-title" style="color:#ffffff;">@Model.Tagline</h2>
+            <p class="sf-section-desc" style="color:rgba(226,232,240,0.84);">@Model.HowItWorksDesc</p>
+        </div>
+
+        <div class="sf-grid-5">
+            @foreach (var item in Model.Methodology)
+            {
+                <div class="sf-card sf-card--dark" style="padding:24px;">
+                    <span style="font-family:'Outfit',sans-serif;font-size:30px;font-weight:700;color:#38bdf8;margin-bottom:14px;line-height:1;">
+                        @item.Step
+                    </span>
+                    <h3 class="sf-card__title" style="font-size:19px;">@item.Title</h3>
+                    <p class="sf-card__body" style="font-size:14px;">@item.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Industries Supported -->
+<section class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.IndustriesEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.IndustriesTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.IndustriesDesc</p>
+        </div>
+
+        <div class="sf-grid-5">
+            @foreach (var ind in Model.Industries)
+            {
+                <div class="sf-card" style="padding:22px;border-radius:16px;">
+                    <h3 style="font-size:16px;font-weight:700;color:#111a40;margin-bottom:6px;">@ind.Name</h3>
+                    <p style="font-size:13.5px;color:#64748b;line-height:1.55;margin-bottom:0;">@ind.Detail</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Client Testimonial -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-quote-card">
+            <div style="width:52px;height:52px;border-radius:14px;background:rgba(20,111,214,0.1);color:#146fd6;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                </svg>
+            </div>
+            <blockquote class="sf-quote-text">“@Model.TestimonialQuote”</blockquote>
+            <div style="font-weight:700;font-size:16px;color:#111a40;">@Model.TestimonialAuthor</div>
+            <div style="font-size:13px;color:#64748b;margin-top:2px;">@Model.TestimonialRole</div>
+        </div>
+    </div>
+</section>
+
+<!-- Executive CTA Banner -->
+<section class="sf-section sf-section--compact sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-cta-banner">
+            <div style="max-width:640px;">
+                <div class="sf-eyebrow sf-eyebrow--dark" style="margin-bottom:14px;">@Model.HomeCtaEyebrow</div>
+                <h2 style="font-size:clamp(26px,3.2vw,38px);font-weight:700;color:#ffffff;margin-bottom:12px;">
+                    @Model.HomeCtaTitle
+                </h2>
+                <p style="font-size:16px;color:rgba(226,232,240,0.85);margin-bottom:0;">
+                    @Model.HomeCtaDesc
+                </p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <a href="@Model.WhatsappHref" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                    @Model.WhatsAppUs
+                </a>
+                <a href="mailto:@Model.Email" class="sf-btn sf-btn--ghost-dark">
+                    @Model.EmailUs
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

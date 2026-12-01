@@ -1,0 +1,135 @@
+@model SimplifAiWeb.Models.SiteContent
+@{
+    ViewData["ContactFormSource"] = "about_contact";
+    ViewData["ContactFormTitle"] = Model.Form.AboutFormTitle;
+    ViewData["ContactFormSubtitle"] = Model.Form.AboutFormSubtitle;
+}
+
+<!-- Hero -->
+<section class="sf-section sf-section--dark sf-grid-bg" style="padding-top:76px;padding-bottom:76px;">
+    <div class="sf-container">
+        <div style="max-width:800px;">
+            <div class="sf-eyebrow sf-eyebrow--dark">@Model.AboutHeroEyebrow</div>
+            <h1 class="sf-hero__title">
+                @Model.AboutHeroTitleStart<span>@Model.AboutHeroTitleHighlight</span>
+            </h1>
+            <p class="sf-hero__subtitle" style="margin-bottom:0;">@Model.AboutHeroSubtitle</p>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership & Philosophy -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-hero__grid" style="gap:48px;">
+            <div>
+                <div class="sf-eyebrow sf-eyebrow--light">@Model.AboutApproachEyebrow</div>
+                <h2 class="sf-section-title" style="color:#111a40;">@Model.Headline</h2>
+                <p style="font-size:16.5px;color:#475569;margin-bottom:18px;line-height:1.75;">@Model.AboutPara1</p>
+                <p style="font-size:16.5px;color:#475569;margin-bottom:26px;line-height:1.75;">@Model.AboutPara2</p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                    <a href="/services" class="sf-btn sf-btn--navy">@Model.ExploreServices</a>
+                    <a href="/careers" class="sf-btn sf-btn--ghost-light">@Model.JoinOurTeamBtn</a>
+                </div>
+            </div>
+
+            <div style="background:linear-gradient(155deg,#0c1433 0%,#152557 100%);color:#ffffff;border-radius:22px;padding:36px;box-shadow:0 24px 50px rgba(7,13,36,0.16);">
+                <span style="display:inline-block;font-size:12.5px;font-weight:700;color:#38bdf8;margin-bottom:14px;">
+                    @Model.ExecutiveCommitmentLabel
+                </span>
+                <p style="font-family:var(--sf-font-heading);font-size:22px;font-weight:600;line-height:1.5;color:#ffffff;margin-bottom:22px;">
+                    @Model.ExecutiveCommitmentQuote
+                </p>
+                <div style="padding-top:18px;border-top:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                    <div>
+                        <div style="font-weight:700;font-size:16px;color:#ffffff;">@Model.CeoName</div>
+                        <div style="font-size:13px;color:rgba(203,213,225,0.82);">@Model.CeoTitle — @Model.CompanyName</div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,0.15);color:#7dd3fc;">
+                        @Model.Slogan
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision & Mission -->
+<section class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-grid-2">
+            <div class="sf-card" style="padding:36px;">
+                <h2 class="sf-card__title" style="font-size:26px;">@Model.VisionTitle</h2>
+                <p class="sf-card__body" style="font-size:16px;line-height:1.75;">@Model.VisionText</p>
+            </div>
+            <div class="sf-card" style="padding:36px;">
+                <h2 class="sf-card__title" style="font-size:26px;">@Model.MissionTitle</h2>
+                <p class="sf-card__body" style="font-size:16px;line-height:1.75;">@Model.MissionText</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why SimplifAi -->
+<section class="sf-section sf-section--white">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@Model.WhyEyebrow</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@Model.WhyTitle</h2>
+            <p class="sf-section-desc" style="color:#475569;">@Model.WhyPartnerStatement</p>
+        </div>
+
+        <div class="sf-grid-4" style="margin-bottom:36px;">
+            @foreach (var outcome in Model.WhyOutcomes)
+            {
+                <div class="sf-card" style="padding:22px;border-radius:16px;gap:10px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#146fd6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <div style="font-size:15px;font-weight:600;color:#111a40;line-height:1.45;">@outcome</div>
+                </div>
+            }
+        </div>
+
+        <div style="background:#f5f7fc;border:1px solid rgba(20,111,214,0.16);border-radius:18px;padding:28px 32px;">
+            <p style="font-size:16px;color:#111a40;font-weight:600;margin-bottom:0;">@Model.WhyPartnerClosing</p>
+        </div>
+    </div>
+</section>
+
+<!-- New Cairo Hub & Contact Form -->
+<section id="contact" class="sf-section sf-section--dark sf-grid-bg">
+    <div class="sf-container">
+        <div class="sf-hero__grid" style="gap:48px;align-items:start;">
+            <div>
+                <div class="sf-eyebrow sf-eyebrow--dark">@Model.HubEyebrow</div>
+                <h2 class="sf-section-title" style="color:#ffffff;">@Model.HubTitle</h2>
+                <p class="sf-section-desc" style="color:rgba(226,232,240,0.85);margin-bottom:32px;">@Model.HubDesc</p>
+
+                <div style="display:flex;flex-direction:column;gap:16px;">
+                    <div class="sf-card sf-card--dark" style="padding:20px;">
+                        <div style="font-weight:700;font-size:14px;color:#38bdf8;margin-bottom:4px;">@Model.HeadquartersLabel</div>
+                        <div style="font-size:14.5px;color:rgba(226,232,240,0.86);">@Model.Address</div>
+                    </div>
+                    <div class="sf-card sf-card--dark" style="padding:20px;">
+                        <div style="font-weight:700;font-size:14px;color:#38bdf8;margin-bottom:4px;">@Model.BusinessHoursLabel</div>
+                        <div style="font-size:14.5px;color:rgba(226,232,240,0.86);">@Model.Hours</div>
+                    </div>
+                    <div class="sf-grid-2" style="gap:14px;">
+                        <a href="mailto:@Model.Email" class="sf-card sf-card--dark" style="padding:18px;gap:6px;">
+                            <div style="font-size:12px;color:rgba(203,213,225,0.75);">@Model.EmailLabel</div>
+                            <div style="font-size:14.5px;font-weight:600;color:#ffffff;" dir="ltr">@Model.Email</div>
+                        </a>
+                        <a href="@Model.PhoneHref" class="sf-card sf-card--dark" style="padding:18px;gap:6px;">
+                            <div style="font-size:12px;color:rgba(203,213,225,0.75);">@Model.PhoneLabel</div>
+                            <div style="font-size:14.5px;font-weight:600;color:#ffffff;" dir="ltr">@Model.PhoneDisplay</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            @await Html.PartialAsync("_ContactForm", Model)
+        </div>
+    </div>
+</section>
