@@ -7,12 +7,14 @@ namespace SimplifAiWeb.Controllers;
 public sealed class HomeController : Controller
 {
     private readonly ISiteContentService _contentService;
-    private readonly IWebHostEnvironment _env;
+    private readonly ICareerStore _careerStore;
+    private readonly IConfiguration _config;
 
-    public HomeController(ISiteContentService contentService, IWebHostEnvironment env)
+    public HomeController(ISiteContentService contentService, ICareerStore careerStore, IConfiguration config)
     {
         _contentService = contentService;
-        _env = env;
+        _careerStore = careerStore;
+        _config = config;
     }
 
     private SiteContent LoadContent(string activeNav)
@@ -61,19 +63,28 @@ public sealed class HomeController : Controller
     }
 
     [HttpGet("/careers")]
-    public IActionResult Careers()
+    public async Task<IActionResult> Careers(CancellationToken ct)
     {
-        LoadContent("careers");
-        ViewData["Title"] = "Careers | SimplifAi IT";
-        ViewData["MetaDescription"] = "Join SimplifAi IT — enterprise ERP and AI-enabled digital transformation careers in Egypt.";
-        ViewData["IsCareersPage"] = true;
+        var content = LoadContent("careers");
+        ViewData["Title"] = content.IsRtl
+            ? "الوظائف | SimplifAi IT Corporation"
+            : "Careers | SimplifAi IT Corporation";
+        ViewData["MetaDescription"] = content.IsRtl
+            ? "انضم إلى فريق SimplifAi IT في مشاريع التحول الرقمي وأنظمة ERP والذكاء الاصطناعي في مصر."
+            : "Join SimplifAi IT — enterprise ERP and AI-enabled digital transformation careers in Egypt.";
 
-        var careersHtmlPath = Path.Combine(_env.WebRootPath, "careers", "careers-section.html");
-        var html = System.IO.File.Exists(careersHtmlPath)
-            ? System.IO.File.ReadAllText(careersHtmlPath)
-            : "<section class=\"sf-careers\"><div class=\"sf-wrap\"><h2>Careers</h2></div></section>";
+        var jobs = await _careerStore.GetJobsAsync(activeOnly: true, ct);
+        var webhookUrl = _config["Careers:DriveWebhookUrl"]
+            ?? "https://script.google.com/macros/s/AKfycby9DLtJxl9gVipd7ssGoEgAQ0hUFDKzhhLZZLlFCpVsvmj6YfdbdxltqevR4l3xrFX7/exec";
 
-        return View(new CareersPageViewModel { CareersSectionHtml = html });
+        return View(new CareersPageViewModel
+        {
+            Site = content,
+            Jobs = jobs,
+            WebhookUrl = webhookUrl,
+            FallbackEmail = content.Email,
+            FallbackWhatsApp = content.PhoneDisplay
+        });
     }
 
     [HttpGet("/Home/Error")]

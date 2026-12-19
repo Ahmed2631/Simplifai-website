@@ -1,7 +1,6 @@
 @{
     var site = ViewData["SiteContent"] as SiteContent ?? new SiteContent();
     var activeNav = ViewData["ActiveNav"]?.ToString() ?? "home";
-    var isCareers = ViewData["IsCareersPage"] is true;
     var pageTitle = ViewData["Title"]?.ToString() ?? site.HomeTitle;
     var metaDesc = ViewData["MetaDescription"]?.ToString() ?? site.HomeMetaDesc;
     var currentPath = Context.Request.Path.Value ?? "/";
@@ -84,18 +83,9 @@
         </div>
     </header>
 
-    @if (isCareers)
-    {
-        <main class="sf-careers-host" dir="ltr">
-            @RenderBody()
-        </main>
-    }
-    else
-    {
-        <main class="sf-site" style="flex: 1;">
-            @RenderBody()
-        </main>
-    }
+    <main class="sf-site" style="flex: 1;">
+        @RenderBody()
+    </main>
 
     <footer class="sf-site sf-footer">
         <div class="sf-container">
@@ -196,5 +186,6 @@
     </footer>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

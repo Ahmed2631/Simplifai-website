@@ -1066,3 +1066,381 @@ html[dir="rtl"] .sf-footer__heading {
     padding: 24px;
   }
 }
+
+
+/* ==========================================================================
+   Careers Page & Application Modal (Unified Executive Design System)
+   ========================================================================== */
+
+.sf-site .sf-btn--outline {
+  background: var(--sf-white);
+  color: var(--sf-navy-800);
+  border: 1px solid var(--sf-slate-300);
+}
+
+.sf-site .sf-btn--outline:hover {
+  border-color: var(--sf-blue-600);
+  color: var(--sf-blue-600);
+  background: var(--sf-surface);
+}
+
+.sf-site .sf-careers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sf-site .sf-job-card {
+  padding: 28px 32px;
+  border-left: 4px solid var(--sf-blue-600);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+html[dir="rtl"] .sf-site .sf-job-card {
+  border-left: 1px solid var(--sf-border-light);
+  border-right: 4px solid var(--sf-blue-600);
+}
+
+.sf-site .sf-job-card:hover {
+  box-shadow: var(--sf-shadow-md);
+}
+
+.sf-site .sf-job-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sf-site .sf-job-card__info {
+  flex: 1 1 480px;
+}
+
+.sf-site .sf-job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sf-site .sf-job-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sf-slate-700);
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-slate-200);
+}
+
+.sf-site .sf-job-tag--accent {
+  color: var(--sf-blue-600);
+  background: rgba(20, 111, 214, 0.09);
+  border-color: rgba(20, 111, 214, 0.22);
+}
+
+.sf-site .sf-job-card__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sf-navy-800);
+  margin-bottom: 8px;
+}
+
+.sf-site .sf-job-card__summary {
+  font-size: 14.5px;
+  color: var(--sf-slate-600);
+  margin-bottom: 0;
+  max-width: 780px;
+}
+
+.sf-site .sf-job-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.sf-site .sf-job-details {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sf-slate-200);
+}
+
+.sf-site .sf-job-details__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.sf-site .sf-job-details__block h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sf-navy-800);
+  margin-bottom: 10px;
+}
+
+.sf-site .sf-job-details__block ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--sf-slate-700);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sf-site .sf-job-details__footer {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Application Modal */
+.sf-site .sf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sf-site .sf-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 13, 36, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.sf-site .sf-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background: var(--sf-white);
+  border-radius: 20px;
+  box-shadow: var(--sf-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--sf-border-light);
+}
+
+.sf-site .sf-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 18px;
+  background: linear-gradient(135deg, var(--sf-navy-950) 0%, var(--sf-navy-800) 100%);
+  color: var(--sf-white);
+}
+
+.sf-site .sf-modal__eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sf-cyan-400);
+  margin-bottom: 4px;
+}
+
+.sf-site .sf-modal__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--sf-white);
+  margin: 0 0 6px;
+}
+
+.sf-site .sf-modal__sub {
+  font-size: 13.5px;
+  color: rgba(203, 213, 225, 0.88);
+  margin: 0;
+}
+
+.sf-site .sf-modal__close {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--sf-white);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.sf-site .sf-modal__close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sf-site .sf-modal__body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.sf-site .sf-form-section-title {
+  font-family: var(--sf-font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sf-blue-600);
+  margin: 20px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sf-slate-200);
+}
+
+.sf-site .sf-form-section-title:first-of-type {
+  margin-top: 0;
+}
+
+.sf-site .sf-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sf-site .sf-form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sf-site .sf-req {
+  color: #dc2626;
+}
+
+.sf-site .sf-check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf-site .sf-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-slate-200);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sf-slate-700);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sf-site .sf-check-pill:hover {
+  border-color: var(--sf-blue-600);
+}
+
+.sf-site .sf-check-pill input {
+  accent-color: var(--sf-blue-600);
+  margin: 0;
+}
+
+.sf-site .sf-extra-questions {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-slate-200);
+  border-radius: 14px;
+  padding: 16px 18px 6px;
+  margin-bottom: 18px;
+}
+
+.sf-site .sf-file-box {
+  border: 1.5px dashed var(--sf-slate-300);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: var(--sf-surface);
+}
+
+.sf-site .sf-file-box input[type="file"] {
+  width: 100%;
+  font-size: 14px;
+  color: var(--sf-slate-700);
+}
+
+.sf-site .sf-file-box__meta {
+  font-size: 12.5px;
+  color: var(--sf-slate-500);
+  margin-top: 6px;
+}
+
+.sf-site .sf-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--sf-slate-600);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.sf-site .sf-consent-row input {
+  margin-top: 3px;
+  accent-color: var(--sf-blue-600);
+  flex-shrink: 0;
+}
+
+.sf-site .sf-app-status {
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.sf-site .sf-app-status--info {
+  background: rgba(20, 111, 214, 0.08);
+  border: 1px solid rgba(20, 111, 214, 0.25);
+  color: var(--sf-navy-800);
+}
+
+.sf-site .sf-app-status--success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.sf-site .sf-app-status--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.sf-site .sf-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sf-slate-200);
+}
+
+@media (max-width: 720px) {
+  .sf-site .sf-job-card {
+    padding: 22px 20px;
+  }
+  .sf-site .sf-form-grid-2,
+  .sf-site .sf-form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .sf-site .sf-modal__header,
+  .sf-site .sf-modal__body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

@@ -1,4 +1,376 @@
+@using System.Text.Json
 @model SimplifAiWeb.Models.CareersPageViewModel
+@{
+    var isAr = Model.Site.Lang == "ar";
+    var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    var clientPayload = new
+    {
+        webhookUrl = Model.WebhookUrl,
+        apiUrl = "/api/careers/apply",
+        fallbackEmail = Model.FallbackEmail,
+        fallbackWhatsApp = Model.FallbackWhatsApp,
+        jobs = Model.Jobs.Select(j => new
+        {
+            id = j.Id,
+            title = j.Title,
+            department = j.Department,
+            location = j.Location,
+            employmentType = j.EmploymentType,
+            questions = j.Questions
+        })
+    };
+    var serializedConfig = JsonSerializer.Serialize(clientPayload, jsonOptions);
+}
 
-@* Uses main website _Layout.cshtml navbar & footer while preserving 100% of the original Careers main section design, content, and logic *@
-@Html.Raw(Model.CareersSectionHtml)
+<!-- Hero -->
+<section class="sf-section sf-section--dark sf-grid-bg" style="padding-top:76px;padding-bottom:76px;">
+    <div class="sf-container">
+        <div style="max-width:820px;">
+            <div class="sf-eyebrow sf-eyebrow--dark">@(isAr ? "الوظائف • انضم إلى فريقنا" : "Careers • Join SimplifAi IT")</div>
+            <h1 class="sf-hero__title">
+                @(isAr ? "ابنِ مستقبل " : "Build the Future of ")<span>@(isAr ? "أنظمة ERP والذكاء الاصطناعي" : "Enterprise ERP & AI")</span>
+            </h1>
+            <p class="sf-hero__subtitle" style="margin-bottom:28px;">
+                @(isAr
+                    ? "نبحث عن مستشاري Odoo ومهندسي البرمجيات ومتخصصي الأتمتة بالذكاء الاصطناعي الذين يصنعون فرقاً حقيقياً في عمليات الشركات."
+                    : "We're looking for Odoo techno-functional consultants, software engineers, and AI automation builders who ship reliable, high-impact enterprise systems.")
+            </p>
+            <div class="sf-hero__actions" style="margin-bottom:0;">
+                <a href="#open-roles" class="sf-btn sf-btn--primary">
+                    @(isAr ? $"تصفح الوظائف المتاحة ({Model.Jobs.Count})" : $"Explore Open Roles ({Model.Jobs.Count})")
+                </a>
+                <button type="button" class="sf-btn sf-btn--ghost-dark js-open-apply" data-position="General application">
+                    @(isAr ? "تقديم طلب عام" : "Submit General Application")
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why SimplifAi IT Highlights -->
+<section class="sf-section sf-section--white" style="padding-top:56px;padding-bottom:56px;">
+    <div class="sf-container">
+        <div class="sf-grid-3">
+            <div class="sf-card" style="padding:26px;border-top:3px solid #146fd6;">
+                <span class="sf-card__badge">@(isAr ? "عمل مرن" : "Flexible Model")</span>
+                <h3 class="sf-card__title">@(isAr ? "دوام كامل أو جزئي أو بالمشروع" : "Full-Time, Part-Time & Project")</h3>
+                <p class="sf-card__body" style="margin-bottom:0;">
+                    @(isAr ? "اختر نمط العمل المناسب لك بين العمل عن بُعد أو الهجين أو من المقر في القاهرة." : "Collaborate remotely, hybrid, or on-site in Cairo with clear ownership and flexible engagement models.")
+                </p>
+            </div>
+            <div class="sf-card" style="padding:26px;border-top:3px solid #111a40;">
+                <span class="sf-card__badge" style="color:#111a40;">@(isAr ? "تأثير مباشر" : "Real Enterprise Impact")</span>
+                <h3 class="sf-card__title">@(isAr ? "مشاريع Odoo وذكاء اصطناعي حقيقية" : "Live Odoo & AI Production Systems")</h3>
+                <p class="sf-card__body" style="margin-bottom:0;">
+                    @(isAr ? "اعمل مباشرة على تطبيقات مالية وإدارة مرافق وأتمتة ذكية لعملاء في مصر والمنطقة." : "Deliver live Accounting, Facility Management, ERP integrations, and AI workflows for real enterprise clients.")
+                </p>
+            </div>
+            <div class="sf-card" style="padding:26px;border-top:3px solid #146fd6;">
+                <span class="sf-card__badge">@(isAr ? "نمو مهني" : "Career Growth")</span>
+                <h3 class="sf-card__title">@(isAr ? "إشراف تقني وتطور مستمر" : "Senior Mentorship & Ownership")</h3>
+                <p class="sf-card__body" style="margin-bottom:0;">
+                    @(isAr ? "تعلم مع مهندسين ومستشارين خبراء مع مسار واضح للنمو والقيادة التقنية." : "Work directly with senior architects and consultants on clean code, scalable architecture, and client advisory.")
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Open Roles -->
+<section id="open-roles" class="sf-section sf-section--surface">
+    <div class="sf-container">
+        <div class="sf-section-head">
+            <div class="sf-eyebrow sf-eyebrow--light">@(isAr ? "الوظائف المفتوحة" : "Open Positions")</div>
+            <h2 class="sf-section-title" style="color:#111a40;">@(isAr ? "الفرص المتاحة حالياً" : "Current Opportunities")</h2>
+            <p class="sf-section-desc" style="color:#475569;">
+                @(isAr ? "اختر الوظيفة المناسبة للاطلاع على التفاصيل الكاملة وتقديم طلبك مباشرة." : "Review role expectations below and apply directly with your CV and project highlights.")
+            </p>
+        </div>
+
+        @if (Model.Jobs.Count == 0)
+        {
+            <div class="sf-card" style="padding:48px 32px;text-align:center;max-width:720px;margin:0 auto;">
+                <h3 class="sf-card__title" style="font-size:22px;margin-bottom:10px;">
+                    @(isAr ? "لا توجد وظائف مفتوحة حالياً" : "No specific openings listed right now")
+                </h3>
+                <p class="sf-card__body" style="margin-bottom:24px;">
+                    @(isAr ? "نرحب دائماً بالكفاءات المتميزة. أرسل سيرتك الذاتية عبر التقديم العام وسنتواصل معك فور توفر فرصة مناسبة." : "We're always excited to meet strong Odoo consultants and engineers. Send a general application and we'll reach out when a fit opens.")
+                </p>
+                <button type="button" class="sf-btn sf-btn--primary js-open-apply" data-position="General application">
+                    @(isAr ? "تقديم طلب عام" : "Submit General Application")
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="sf-careers-list">
+                @foreach (var job in Model.Jobs)
+                {
+                    <article class="sf-card sf-job-card" data-job-id="@job.Id">
+                        <div class="sf-job-card__top">
+                            <div class="sf-job-card__info">
+                                <div class="sf-job-tags">
+                                    <span class="sf-job-tag sf-job-tag--accent">@job.Department</span>
+                                    <span class="sf-job-tag">@job.Location</span>
+                                    <span class="sf-job-tag">@job.EmploymentType</span>
+                                </div>
+                                <h3 class="sf-job-card__title">@job.Title</h3>
+                                <p class="sf-job-card__summary">@job.Summary</p>
+                            </div>
+                            <div class="sf-job-card__actions">
+                                @if (job.Sections.Count > 0)
+                                {
+                                    <button type="button"
+                                            class="sf-btn sf-btn--outline sf-btn--sm js-toggle-job"
+                                            aria-expanded="false"
+                                            data-label-show="@(isAr ? "عرض التفاصيل" : "View Details")"
+                                            data-label-hide="@(isAr ? "إخفاء التفاصيل" : "Hide Details")">
+                                        @(isAr ? "عرض التفاصيل" : "View Details")
+                                    </button>
+                                }
+                                <button type="button"
+                                        class="sf-btn sf-btn--primary sf-btn--sm js-open-apply"
+                                        data-position="@job.Title">
+                                    @(isAr ? "قدّم الآن" : "Apply Now")
+                                </button>
+                            </div>
+                        </div>
+
+                        @if (job.Sections.Count > 0)
+                        {
+                            <div class="sf-job-details sf-hidden">
+                                <div class="sf-job-details__grid">
+                                    @foreach (var sec in job.Sections)
+                                    {
+                                        <div class="sf-job-details__block">
+                                            <h4>@sec.Title</h4>
+                                            <ul>
+                                                @foreach (var item in sec.Items)
+                                                {
+                                                    <li>@item</li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="sf-job-details__footer">
+                                    <button type="button"
+                                            class="sf-btn sf-btn--navy sf-btn--sm js-open-apply"
+                                            data-position="@job.Title">
+                                        @(isAr ? $"التقديم لوظيفة {job.Title}" : $"Apply for {job.Title}")
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </article>
+                }
+            </div>
+        }
+
+        <!-- General Application CTA Banner -->
+        <div class="sf-cta-banner" style="margin-top:44px;">
+            <div style="max-width:660px;">
+                <div class="sf-eyebrow sf-eyebrow--dark" style="margin-bottom:12px;">@(isAr ? "لم تجد الوظيفة المناسبة؟" : "Don't See Your Exact Role?")</div>
+                <h3 style="font-size:clamp(22px,2.6vw,30px);color:#ffffff;margin-bottom:10px;">
+                    @(isAr ? "أرسل سيرتك الذاتية وسنتواصل معك" : "Send Us a General Application")
+                </h3>
+                <p style="font-size:15px;color:rgba(203,213,225,0.88);margin-bottom:0;">
+                    @(isAr
+                        ? "سواء كنت متخصصاً في Odoo أو ERPNext أو .NET أو React أو الذكاء الاصطناعي، نحب التعرف على خبراتك."
+                        : "Whether your strength is Odoo, ERPNext, .NET, React, QA, or AI automation, share your profile and we'll keep you in mind for upcoming projects.")
+                </p>
+            </div>
+            <div>
+                <button type="button" class="sf-btn sf-btn--primary js-open-apply" data-position="General application">
+                    @(isAr ? "تقديم طلب عام" : "General Application")
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Application Modal (Light Executive Theme matching site.css) -->
+<div id="sf-apply-modal" class="sf-modal sf-hidden" role="dialog" aria-modal="true" aria-labelledby="sf-apply-modal-title" dir="ltr">
+    <div class="sf-modal__backdrop js-close-apply"></div>
+    <div class="sf-modal__dialog">
+        <div class="sf-modal__header">
+            <div>
+                <span class="sf-modal__eyebrow">SimplifAi IT Careers</span>
+                <h2 id="sf-apply-modal-title" class="sf-modal__title">Apply for a Role</h2>
+                <p id="sf-apply-modal-sub" class="sf-modal__sub">Complete the details below and attach your CV. Your application is submitted directly to our hiring team and shared Drive.</p>
+            </div>
+            <button type="button" class="sf-modal__close js-close-apply" aria-label="Close application form">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <form id="sf-careers-form" class="sf-modal__body" novalidate>
+            <!-- Honeypot -->
+            <input type="text" name="website_hp" id="sf-app-hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true" />
+
+            <!-- Section 1: Basic Info -->
+            <div class="sf-form-section-title">1. Contact Information</div>
+            <div class="sf-form-grid-2">
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-name">Full Name <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-name" name="name" type="text" required placeholder="e.g., Ahmed Hassan" />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-email">Email Address <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-email" name="email" type="email" required placeholder="name@example.com" />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-phone">Phone / WhatsApp <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-phone" name="phone" type="tel" required placeholder="+20 10..." />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-city">City / Country <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-city" name="city" type="text" required placeholder="Cairo, Egypt" />
+                </div>
+            </div>
+
+            <!-- Section 2: Role & Preferences -->
+            <div class="sf-form-section-title">2. Role &amp; Engagement Preferences</div>
+            <div class="sf-field">
+                <label class="sf-label" for="sf-app-position">Position Applying For <span class="sf-req">*</span></label>
+                <select class="sf-select" id="sf-app-position" name="position" required>
+                    <option value="">-- Select a position --</option>
+                    @foreach (var job in Model.Jobs)
+                    {
+                        <option value="@job.Title">@job.Title</option>
+                    }
+                    <option value="General application">General application</option>
+                </select>
+            </div>
+
+            <div class="sf-form-grid-2">
+                <div class="sf-field">
+                    <span class="sf-label">Preferred Employment Type <span class="sf-req">*</span></span>
+                    <div class="sf-check-group" id="sf-app-emp-group">
+                        <label class="sf-check-pill"><input type="checkbox" name="employment_types" value="Full-time" /><span>Full-time</span></label>
+                        <label class="sf-check-pill"><input type="checkbox" name="employment_types" value="Part-time" /><span>Part-time</span></label>
+                        <label class="sf-check-pill"><input type="checkbox" name="employment_types" value="Project-based / Freelance" /><span>Project-based</span></label>
+                    </div>
+                </div>
+                <div class="sf-field">
+                    <span class="sf-label">Preferred Work Mode <span class="sf-req">*</span></span>
+                    <div class="sf-check-group" id="sf-app-mode-group">
+                        <label class="sf-check-pill"><input type="checkbox" name="work_modes" value="Remote" /><span>Remote</span></label>
+                        <label class="sf-check-pill"><input type="checkbox" name="work_modes" value="Hybrid" /><span>Hybrid</span></label>
+                        <label class="sf-check-pill"><input type="checkbox" name="work_modes" value="On-site" /><span>On-site</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sf-form-grid-3">
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-salary">Expected Salary / Rate <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-salary" name="salary_amount" type="text" required placeholder="e.g., 25,000" />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-currency">Currency <span class="sf-req">*</span></label>
+                    <select class="sf-select" id="sf-app-currency" name="salary_currency" required>
+                        <option value="EGP">EGP</option>
+                        <option value="USD">USD</option>
+                        <option value="SAR">SAR</option>
+                        <option value="AED">AED</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-basis">Basis <span class="sf-req">*</span></label>
+                    <select class="sf-select" id="sf-app-basis" name="salary_basis" required>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Hourly">Hourly</option>
+                        <option value="Per Project">Per Project</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sf-form-grid-3">
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-start">Availability / Start Date <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-start" name="start_date" type="text" required placeholder="Immediately / 2 weeks" />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-exp">Years of Experience <span class="sf-req">*</span></label>
+                    <input class="sf-input" id="sf-app-exp" name="experience_years" type="text" required placeholder="e.g., 4 years" />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-role">Current / Last Role</label>
+                    <input class="sf-input" id="sf-app-role" name="current_role" type="text" placeholder="e.g., Odoo Consultant" />
+                </div>
+            </div>
+
+            <!-- Section 3: Dynamic Role-Specific Screening Questions -->
+            <div id="sf-extra-questions-wrap" class="sf-extra-questions sf-hidden">
+                <div class="sf-form-section-title">3. Role-Specific Screening Questions</div>
+                <div id="sf-extra-questions-body"></div>
+            </div>
+
+            <!-- Section 4: Background, Portfolio & CV -->
+            <div class="sf-form-section-title">Background, Links &amp; CV</div>
+            <div class="sf-field">
+                <label class="sf-label" for="sf-app-projects">Relevant Projects &amp; Achievements</label>
+                <textarea class="sf-textarea" id="sf-app-projects" name="projects" rows="3" placeholder="Briefly describe key implementations, modules, or automation projects you led..."></textarea>
+            </div>
+
+            <div class="sf-form-grid-2">
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-links">LinkedIn / GitHub / Portfolio URLs</label>
+                    <input class="sf-input" id="sf-app-links" name="links" type="text" placeholder="https://linkedin.com/in/..." />
+                </div>
+                <div class="sf-field">
+                    <label class="sf-label" for="sf-app-source">How did you hear about us?</label>
+                    <select class="sf-select" id="sf-app-source" name="source">
+                        <option value="">-- Optional --</option>
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Website">SimplifAi IT Website</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Job Board">Job Board</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sf-field">
+                <label class="sf-label" for="sf-app-message">Additional Note / Cover Message</label>
+                <textarea class="sf-textarea" id="sf-app-message" name="message" rows="2" placeholder="Anything else you'd like our hiring team to know..."></textarea>
+            </div>
+
+            <div class="sf-field">
+                <label class="sf-label" for="sf-app-cv">Upload CV / Resume (PDF, DOC, DOCX — max 5 MB) <span class="sf-req">*</span></label>
+                <div class="sf-file-box">
+                    <input id="sf-app-cv" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+                    <div id="sf-app-cv-name" class="sf-file-box__meta">No file selected yet (PDF, DOC, or DOCX up to 5 MB)</div>
+                </div>
+            </div>
+
+            <div class="sf-field" style="margin-bottom:14px;">
+                <label class="sf-consent-row">
+                    <input type="checkbox" id="sf-app-consent" name="consent" required />
+                    <span>I confirm the information provided is accurate and consent to SimplifAi IT storing and reviewing my application and CV for recruitment purposes. <span class="sf-req">*</span></span>
+                </label>
+            </div>
+
+            <div id="sf-app-status" class="sf-app-status sf-hidden" role="status" aria-live="polite"></div>
+
+            <div class="sf-modal__footer">
+                <button type="button" class="sf-btn sf-btn--outline sf-btn--sm js-close-apply">Cancel</button>
+                <button type="submit" id="sf-app-submit" class="sf-btn sf-btn--primary">
+                    Submit Application
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script id="sf-careers-data" type="application/json">@Html.Raw(serializedConfig)</script>
+
+@section Scripts {
+    <script src="~/js/careers.js" asp-append-version="true"></script>
+}

@@ -9,10 +9,12 @@ namespace SimplifAiWeb.Controllers;
 public sealed class ApiController : ControllerBase
 {
     private readonly ISubmissionStore _store;
+    private readonly ICareerStore _careerStore;
 
-    public ApiController(ISubmissionStore store)
+    public ApiController(ISubmissionStore store, ICareerStore careerStore)
     {
         _store = store;
+        _careerStore = careerStore;
     }
 
     [HttpPost("contact")]
@@ -52,5 +54,27 @@ public sealed class ApiController : ControllerBase
 
         await _store.SaveNewsletterAsync(record, ct);
         return Ok(new { ok = true, id = record.Id });
+    }
+
+    [HttpPost("careers/apply")]
+    [RequestSizeLimit(10 * 1024 * 1024)]
+    public async Task<IActionResult> SubmitCareerApplication([FromBody] CareerApplyRequest request, CancellationToken ct)
+    {
+        if (request is null || request.Fields is null || !request.Consent)
+        {
+            return BadRequest(new { ok = false, message = "Invalid application payload." });
+        }
+
+        request.Fields.TryGetValue("name", out var name);
+        request.Fields.TryGetValue("email", out var email);
+        request.Fields.TryGetValue("position", out var position);
+
+        if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(position))
+        {
+            return BadRequest(new { ok = false, message = "Name, email, and position are required." });
+        }
+
+        var saved = await _careerStore.SaveApplicationAsync(request, ct);
+        return Ok(new { ok = true, id = saved.Id });
     }
 }

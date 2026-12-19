@@ -53,8 +53,3 @@ public sealed class StoredNewsletterSubscriber
     public DateTimeOffset SubscribedAtUtc { get; init; } = DateTimeOffset.UtcNow;
     public string Email { get; init; } = string.Empty;
 }
-
-public sealed class CareersPageViewModel
-{
-    public string CareersSectionHtml { get; init; } = string.Empty;
-}

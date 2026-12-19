@@ -1,0 +1,60 @@
+@model SimplifAiWeb.Models.AdminLoginViewModel
+@{
+    Layout = null;
+    var logoUrl = "https://horizons-cdn.hostinger.com/9242ef73-5c01-4bc4-b075-8d1b1949a4f8/simplifai-logo-for-white-MU1P9OlovVWWkebx.png?width=768&fit=scale-down";
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Sign In | SimplifAi IT</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="adm-login-body">
+    <div class="adm-login-card">
+        <div class="adm-login-head">
+            <div class="adm-login-logo">
+                <img src="@logoUrl" alt="SimplifAi IT" />
+            </div>
+            <span class="adm-login-eyebrow"></span>
+            <h1 class="adm-login-title">Sign In to Dashboard</h1>
+            <p class="adm-login-sub">Manage SimplifAi IT job offers and review incoming candidate applications.</p>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+        {
+            <div class="adm-alert adm-alert--error" role="alert">
+                @Model.ErrorMessage
+            </div>
+        }
+
+        <form method="post" action="/admin/admin/login" class="adm-login-form" autocomplete="on">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+
+            <div class="adm-field">
+                <label class="adm-label" for="adm-username">Username</label>
+                <input class="adm-input" id="adm-username" name="Username" type="text" value="@Model.Username" required autofocus placeholder="Enter admin username" />
+            </div>
+
+            <div class="adm-field">
+                <label class="adm-label" for="adm-password">Password</label>
+                <input class="adm-input" id="adm-password" name="Password" type="password" required placeholder="Enter password" />
+            </div>
+
+            <button type="submit" class="adm-btn adm-btn--primary adm-btn--full" style="margin-top:6px;">
+                Sign In to Dashboard
+            </button>
+        </form>
+
+        <div class="adm-login-foot">
+            <a href="/" class="adm-link">&larr; Return to SimplifAi IT Website</a>
+        </div>
+    </div>
+</body>
+</html>

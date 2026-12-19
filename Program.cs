@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.HttpOverrides;
 using SimplifAiWeb.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,8 +7,29 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<ISiteContentService, SiteContentService>();
 builder.Services.AddSingleton<ISubmissionStore, JsonSubmissionStore>();
+builder.Services.AddSingleton<ICareerStore, JsonCareerStore>();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "sf_admin_auth";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.Cookie.IsEssential = true;
+        options.LoginPath = "/admin/admin/login";
+        options.AccessDeniedPath = "/admin/admin/login";
+        options.ExpireTimeSpan = TimeSpan.FromHours(12);
+        options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
 
 if (!app.Environment.IsDevelopment())
 {
@@ -17,7 +40,6 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
-app.UseAuthorization();
 
 // Language resolution middleware: defaults to English ("en"), supports Arabic ("ar") via cookie or ?lang= query
 app.Use(async (context, next) =>
@@ -46,6 +68,9 @@ app.Use(async (context, next) =>
     context.Items["Lang"] = lang;
     await next();
 });
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 

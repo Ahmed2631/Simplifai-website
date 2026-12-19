@@ -1,0 +1,160 @@
+@using System.Text.Json
+@model SimplifAiWeb.Models.AdminApplicationsViewModel
+@{
+    Layout = "~/Views/Admin/_AdminLayout.cshtml";
+    var statuses = new[] { "All", "New", "In Review", "Shortlisted", "Rejected" };
+    var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    var appsMap = Model.Applications.ToDictionary(a => a.Id, a => a);
+    var serializedApps = JsonSerializer.Serialize(appsMap, jsonOptions);
+}
+
+<!-- KPI Row -->
+<section class="adm-kpi-grid">
+    <div class="adm-kpi-card">
+        <span class="adm-kpi-card__label">Total Applications</span>
+        <strong class="adm-kpi-card__value">@Model.TotalApplications</strong>
+        <span class="adm-kpi-card__hint">All received submissions</span>
+    </div>
+    <div class="adm-kpi-card adm-kpi-card--blue">
+        <span class="adm-kpi-card__label">New / Unreviewed</span>
+        <strong class="adm-kpi-card__value">@Model.NewApplications</strong>
+        <span class="adm-kpi-card__hint">Awaiting initial screening</span>
+    </div>
+    <div class="adm-kpi-card adm-kpi-card--green">
+        <span class="adm-kpi-card__label">Shortlisted</span>
+        <strong class="adm-kpi-card__value">@Model.ShortlistedCount</strong>
+        <span class="adm-kpi-card__hint">Ready for interviews</span>
+    </div>
+    <div class="adm-kpi-card">
+        <span class="adm-kpi-card__label">Synced to Google Drive</span>
+        <strong class="adm-kpi-card__value">@Model.DriveSyncedCount</strong>
+        <span class="adm-kpi-card__hint">Backed up to shared Drive</span>
+    </div>
+</section>
+
+<!-- Applications Panel -->
+<section class="adm-panel">
+    <div class="adm-panel__head">
+        <div>
+            <h2 class="adm-panel__title">Received Applications</h2>
+            <p class="adm-panel__sub">Review candidate profiles, screening answers, Drive sync status, and download CVs.</p>
+        </div>
+        <div class="adm-panel__actions">
+            <input type="search" id="adm-app-search" class="adm-input adm-input--sm" placeholder="Search name, email, or role..." />
+        </div>
+    </div>
+
+    <div class="adm-filter-tabs">
+        @foreach (var st in statuses)
+        {
+            var isActive = Model.SelectedStatus.Equals(st, StringComparison.OrdinalIgnoreCase);
+            var href = st == "All" ? "/admin/admin/applications" : $"/admin/admin/applications?status={Uri.EscapeDataString(st)}";
+            <a href="@href" class="adm-filter-tab @(isActive ? "is-active" : "")">@st</a>
+        }
+    </div>
+
+    @if (Model.Applications.Count == 0)
+    {
+        <div class="adm-empty">
+            <p>No applications found for <strong>@Model.SelectedStatus</strong> yet. Incoming applications from <code>/careers</code> will appear here automatically.</p>
+        </div>
+    }
+    else
+    {
+        <div class="adm-table-wrap">
+            <table class="adm-table" id="adm-apps-table">
+                <thead>
+                    <tr>
+                        <th>Submitted</th>
+                        <th>Applicant</th>
+                        <th>Position</th>
+                        <th>Experience &amp; Salary</th>
+                        <th>Drive Sync</th>
+                        <th>Status</th>
+                        <th class="adm-th-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var app in Model.Applications)
+                    {
+                        <tr data-search="@($"{app.FullName} {app.Email} {app.Phone} {app.Position} {app.City}".ToLowerInvariant())">
+                            <td>
+                                <div class="adm-cell-main">@app.SubmittedAtUtc.ToString("yyyy-MM-dd")</div>
+                                <div class="adm-cell-sub">@app.SubmittedAtUtc.ToString("HH:mm") UTC</div>
+                            </td>
+                            <td>
+                                <div class="adm-cell-title">@app.FullName</div>
+                                <div class="adm-cell-sub">@app.Email • @app.Phone</div>
+                                <div class="adm-cell-sub">@app.City</div>
+                            </td>
+                            <td>
+                                <div class="adm-cell-main">@app.Position</div>
+                                <div class="adm-cell-sub">@app.EmploymentTypes</div>
+                            </td>
+                            <td>
+                                <div class="adm-cell-main">@app.ExperienceYears</div>
+                                <div class="adm-cell-sub">@app.ExpectedSalary</div>
+                            </td>
+                            <td>
+                                @if (app.DriveSynced)
+                                {
+                                    <span class="adm-badge adm-badge--active">Drive Synced</span>
+                                }
+                                else
+                                {
+                                    <span class="adm-badge adm-badge--warn">Local Only</span>
+                                }
+                            </td>
+                            <td>
+                                <select class="adm-status-select js-app-status" data-app-id="@app.Id" aria-label="Status for @app.FullName">
+                                    @foreach (var opt in new[] { "New", "In Review", "Shortlisted", "Rejected" })
+                                    {
+                                        if (app.Status.Equals(opt, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <option value="@opt" selected>@opt</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@opt">@opt</option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td class="adm-td-right">
+                                <div class="adm-row-actions">
+                                    <button type="button" class="adm-btn adm-btn--primary adm-btn--xs js-view-app" data-app-id="@app.Id">Details</button>
+                                    @if (!string.IsNullOrWhiteSpace(app.CvStoredFileName))
+                                    {
+                                        <a href="/admin/admin/applications/@app.Id/cv" class="adm-btn adm-btn--outline adm-btn--xs">CV</a>
+                                    }
+                                    <button type="button" class="adm-btn adm-btn--danger adm-btn--xs js-delete-app" data-app-id="@app.Id" data-app-name="@app.FullName">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<!-- Application Detail Modal -->
+<div id="adm-app-modal" class="adm-modal adm-hidden" role="dialog" aria-modal="true" aria-labelledby="adm-app-modal-title">
+    <div class="adm-modal__backdrop js-close-app-modal"></div>
+    <div class="adm-modal__dialog adm-modal__dialog--lg">
+        <div class="adm-modal__header">
+            <div>
+                <h2 id="adm-app-modal-title" class="adm-modal__title">Applicant Details</h2>
+                <p id="adm-app-modal-sub" class="adm-modal__sub"></p>
+            </div>
+            <button type="button" class="adm-modal__close js-close-app-modal" aria-label="Close">&times;</button>
+        </div>
+        <div id="adm-app-modal-body" class="adm-modal__body"></div>
+        <div class="adm-modal__footer" style="padding:14px 24px 20px;">
+            <a id="adm-app-modal-cv" href="#" class="adm-btn adm-btn--primary adm-btn--sm adm-hidden">Download CV</a>
+            <button type="button" class="adm-btn adm-btn--outline adm-btn--sm js-close-app-modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<script id="adm-apps-data" type="application/json">@Html.Raw(serializedApps)</script>
