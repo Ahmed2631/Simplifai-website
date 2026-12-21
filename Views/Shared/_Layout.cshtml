@@ -3,7 +3,10 @@
     var activeNav = ViewData["ActiveNav"]?.ToString() ?? "home";
     var pageTitle = ViewData["Title"]?.ToString() ?? site.HomeTitle;
     var metaDesc = ViewData["MetaDescription"]?.ToString() ?? site.HomeMetaDesc;
+    var ogTitle = ViewData["OgTitle"]?.ToString() ?? pageTitle;
+    var ogDesc = ViewData["OgDescription"]?.ToString() ?? metaDesc;
     var currentPath = Context.Request.Path.Value ?? "/";
+    var ogUrl = ViewData["OgUrl"]?.ToString() ?? $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}{Context.Request.QueryString}";
 }
 <!DOCTYPE html>
 <html lang="@site.Lang" dir="@site.Dir">
@@ -13,6 +16,14 @@
     <link rel="icon" type="image/png" href="@site.FaviconUrl" />
     <title>@pageTitle</title>
     <meta name="description" content="@metaDesc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@ogTitle" />
+    <meta property="og:description" content="@ogDesc" />
+    <meta property="og:url" content="@ogUrl" />
+    <meta property="og:image" content="@site.LogoUrl" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@ogTitle" />
+    <meta name="twitter:description" content="@ogDesc" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />

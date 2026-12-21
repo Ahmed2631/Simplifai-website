@@ -4,7 +4,7 @@
   const configEl = document.getElementById('sf-careers-data');
   if (!configEl) return;
 
-  let config = { webhookUrl: '', apiUrl: '/api/careers/apply', fallbackEmail: 'info@simplifaiit.com', fallbackWhatsApp: '+20 104 110 6646', jobs: [] };
+  let config = { webhookUrl: '', apiUrl: '/api/careers/apply', fallbackEmail: 'info@simplifaiit.com', fallbackWhatsApp: '+20 104 110 6646', selectedJobId: '', jobs: [] };
   try {
     config = Object.assign(config, JSON.parse(configEl.textContent || '{}'));
   } catch (err) {
@@ -50,7 +50,29 @@
   const statusEl = document.getElementById('sf-app-status');
   const submitBtn = document.getElementById('sf-app-submit');
 
+  // Share Modal Elements
+  const shareModal = document.getElementById('sf-share-modal');
+  const shareModalTitle = document.getElementById('sf-share-modal-title');
+  const shareModalSub = document.getElementById('sf-share-modal-sub');
+  const shareUrlInput = document.getElementById('sf-share-url-input');
+  const shareCopyBtn = document.getElementById('sf-share-copy-btn');
+  const shareFeedback = document.getElementById('sf-share-feedback');
+  let activeShare = { id: '', title: '', location: '', url: '', text: '' };
+
   // 1. Expand / Hide Job Details
+  function expandJobCard(card) {
+    if (!card) return;
+    const details = card.querySelector('.sf-job-details');
+    const btn = card.querySelector('.js-toggle-job');
+    if (details && details.classList.contains('sf-hidden')) {
+      details.classList.remove('sf-hidden');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = btn.getAttribute('data-label-hide') || 'Hide Details';
+      }
+    }
+  }
+
   document.querySelectorAll('.js-toggle-job').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const card = btn.closest('.sf-job-card');
@@ -62,6 +84,130 @@
       btn.textContent = isHidden
         ? (btn.getAttribute('data-label-show') || 'View Details')
         : (btn.getAttribute('data-label-hide') || 'Hide Details');
+    });
+  });
+
+  // 1b. Deep-Link Auto-Focus (?job=<id> or #job-<id>)
+  (function focusSharedJob() {
+    const params = new URLSearchParams(window.location.search);
+    let targetId = params.get('job') || config.selectedJobId || '';
+    if (!targetId && window.location.hash && window.location.hash.indexOf('#job-') === 0) {
+      targetId = window.location.hash.slice(5);
+    }
+    if (!targetId) return;
+    const card = document.getElementById('job-' + targetId);
+    if (!card) return;
+    expandJobCard(card);
+    card.classList.add('sf-job-card--highlight');
+    setTimeout(function () {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+  })();
+
+  // 1c. Share Job Modal Logic (WhatsApp, Facebook, Instagram, X, Copy Link)
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) { /* fallback below */ }
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return copied;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showShareFeedback(msg) {
+    if (!shareFeedback) return;
+    if (!msg) {
+      shareFeedback.classList.add('sf-hidden');
+      shareFeedback.textContent = '';
+      return;
+    }
+    shareFeedback.textContent = msg;
+    shareFeedback.classList.remove('sf-hidden');
+  }
+
+  function openShareModal(jobId, jobTitle, jobLocation) {
+    if (!shareModal) return;
+    const directUrl = window.location.origin + '/careers?job=' + encodeURIComponent(jobId);
+    const shareText = 'Check out this job opening at SimplifAi IT: ' + jobTitle + (jobLocation ? ' (' + jobLocation + ')' : '');
+    activeShare = { id: jobId, title: jobTitle, location: jobLocation || '', url: directUrl, text: shareText };
+
+    if (shareModalTitle) shareModalTitle.textContent = jobTitle;
+    if (shareModalSub) shareModalSub.textContent = 'Share this opening with friends on WhatsApp, Facebook, Instagram, or X.';
+    if (shareUrlInput) shareUrlInput.value = directUrl;
+    showShareFeedback('');
+    shareModal.classList.remove('sf-hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeShareModal() {
+    if (!shareModal) return;
+    shareModal.classList.add('sf-hidden');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-open-share').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openShareModal(
+        btn.getAttribute('data-job-id') || '',
+        btn.getAttribute('data-job-title') || 'SimplifAi IT Opening',
+        btn.getAttribute('data-job-location') || ''
+      );
+    });
+  });
+
+  document.querySelectorAll('.js-close-share').forEach(function (el) {
+    el.addEventListener('click', closeShareModal);
+  });
+
+  if (shareCopyBtn) {
+    shareCopyBtn.addEventListener('click', async function () {
+      const ok = await copyTextToClipboard(activeShare.url);
+      showShareFeedback(ok ? 'Job link copied to clipboard!' : 'Please copy the link from the box above.');
+    });
+  }
+
+  document.querySelectorAll('.js-share-channel').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      const channel = btn.getAttribute('data-channel');
+      const encUrl = encodeURIComponent(activeShare.url);
+      const encText = encodeURIComponent(activeShare.text);
+
+      if (channel === 'whatsapp') {
+        const waUrl = 'https://wa.me/?text=' + encodeURIComponent(activeShare.text + '\n' + activeShare.url);
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'facebook') {
+        const fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encUrl + '&quote=' + encText;
+        window.open(fbUrl, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'x') {
+        const xUrl = 'https://twitter.com/intent/tweet?text=' + encText + '&url=' + encUrl;
+        window.open(xUrl, '_blank', 'noopener,noreferrer');
+      } else if (channel === 'instagram') {
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+        if (isMobile && navigator.share) {
+          try {
+            await navigator.share({ title: activeShare.title, text: activeShare.text, url: activeShare.url });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        await copyTextToClipboard(activeShare.text + '\n' + activeShare.url);
+        showShareFeedback('Job link & message copied! Paste it in your Instagram DM, Story, or Bio.');
+        window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+      }
     });
   });
 
@@ -168,7 +314,7 @@
     });
   }
 
-  // 3. Modal Open / Close
+  // 3. Apply Modal Open / Close
   function setStatus(type, message) {
     if (!statusEl) return;
     if (!message) {
@@ -218,8 +364,9 @@
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && !modal.classList.contains('sf-hidden')) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (modal && !modal.classList.contains('sf-hidden')) closeModal();
+      if (shareModal && !shareModal.classList.contains('sf-hidden')) closeShareModal();
     }
   });
 
@@ -275,7 +422,7 @@
 
       const hp = document.getElementById('sf-app-hp');
       if (hp && hp.value.trim()) {
-        return; // Honeypot triggered
+        return;
       }
 
       const name = (form.elements.name.value || '').trim();
@@ -318,7 +465,6 @@
         return;
       }
 
-      // Collect and validate dynamic screening questions
       const fields = {
         name: name,
         email: email,
@@ -432,7 +578,6 @@
           }
         };
 
-        // Step A: Preserve exact Google Drive shared Apps Script webhook behavior
         let driveSynced = false;
         if (config.webhookUrl) {
           try {
@@ -450,7 +595,6 @@
           }
         }
 
-        // Step B: Persist in SimplifAi IT Admin Dashboard (/api/careers/apply)
         let dashboardSaved = false;
         try {
           const apiPayload = Object.assign({}, drivePayload, { drive_synced: driveSynced });

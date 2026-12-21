@@ -63,17 +63,36 @@ public sealed class HomeController : Controller
     }
 
     [HttpGet("/careers")]
-    public async Task<IActionResult> Careers(CancellationToken ct)
+    public async Task<IActionResult> Careers(string? job, CancellationToken ct)
     {
         var content = LoadContent("careers");
-        ViewData["Title"] = content.IsRtl
+        var defaultTitle = content.IsRtl
             ? "الوظائف | SimplifAi IT Corporation"
             : "Careers | SimplifAi IT Corporation";
-        ViewData["MetaDescription"] = content.IsRtl
+        var defaultDesc = content.IsRtl
             ? "انضم إلى فريق SimplifAi IT في مشاريع التحول الرقمي وأنظمة ERP والذكاء الاصطناعي في مصر."
             : "Join SimplifAi IT — enterprise ERP and AI-enabled digital transformation careers in Egypt.";
 
         var jobs = await _careerStore.GetJobsAsync(activeOnly: true, ct);
+        var matchedJob = !string.IsNullOrWhiteSpace(job)
+            ? jobs.FirstOrDefault(j => j.Id.Equals(job.Trim(), StringComparison.OrdinalIgnoreCase))
+            : null;
+
+        if (matchedJob is not null)
+        {
+            ViewData["Title"] = $"{matchedJob.Title} | Careers — SimplifAi IT Corporation";
+            ViewData["MetaDescription"] = matchedJob.Summary;
+            ViewData["OgTitle"] = $"{matchedJob.Title} — SimplifAi IT Corporation";
+            ViewData["OgDescription"] = $"{matchedJob.Department} • {matchedJob.Location} • {matchedJob.EmploymentType}. {matchedJob.Summary}";
+            ViewData["OgUrl"] = $"{Request.Scheme}://{Request.Host}/careers?job={Uri.EscapeDataString(matchedJob.Id)}";
+            ViewData["SelectedJobId"] = matchedJob.Id;
+        }
+        else
+        {
+            ViewData["Title"] = defaultTitle;
+            ViewData["MetaDescription"] = defaultDesc;
+        }
+
         var webhookUrl = _config["Careers:DriveWebhookUrl"]
             ?? "https://script.google.com/macros/s/AKfycby9DLtJxl9gVipd7ssGoEgAQ0hUFDKzhhLZZLlFCpVsvmj6YfdbdxltqevR4l3xrFX7/exec";
 

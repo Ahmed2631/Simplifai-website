@@ -14,7 +14,7 @@ public sealed class SiteContentService : ISiteContentService
         new SocialLink(
             "linkedin",
             "LinkedIn",
-            "https://www.linkedin.com/company/simplifai-it/"
+            "https://www.linkedin.com/company/simplifai-it/home/"
         ),
         new SocialLink(
             "facebook",
